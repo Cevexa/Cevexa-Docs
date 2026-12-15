@@ -1,0 +1,87 @@
+---
+title: "ER:LC Integration"
+description: "Connect your Emergency Response: Liberty County private server to monitor live players, queue, vehicles, modcalls, logs, and run allowlisted remote commands."
+---
+
+## What is the ER:LC integration?
+
+The **ER:LC Integration** connects your Emergency Response: Liberty County (PRC) private server directly to your Cevexa Server dashboard using a write-only **PRC Server-Key**. Once linked, your team gets live in-game telemetry, patrol verification for shifts, searchable server logs, and audited remote server commands without handing out raw Server-Keys to every staff member.
+
+<Frame caption="ER:LC operations page showing connected server status, live telemetry tabs, and sync settings">
+  ![ER:LC operations dashboard](/images/docs/erlc-live.png)
+</Frame>
+
+<Note>
+  **Who can use this module?** Anyone with **View** access on ER:LC can inspect server status, live players, queue, vehicles, and modcalls. Connecting or disconnecting a server, rotating the Server-Key, adjusting sync settings, and running remote server commands require **Manage** permission on ER:LC (or Workspace **Owner** / **Administrator**).
+</Note>
+
+## Connect your ER:LC private server
+
+<Steps>
+  <Step title="Copy your Server-Key in ER:LC">
+    Open your Emergency Response: Liberty County private server settings in-game, go to **API access**, and copy your **PRC Server-Key**.
+  </Step>
+  <Step title="Open ER:LC operations in Cevexa">
+    In your Server dashboard sidebar, open **ER:LC operations** and click **Connect ER:LC server**.
+  </Step>
+  <Step title="Enter display name and Server-Key">
+    Provide an optional **Display name** (for example, `Liberty County Main`) and paste your **PRC Server-Key**, then click **Connect server**. Your Server-Key is encrypted at rest and never displayed again after saving.
+  </Step>
+  <Step title="Confirm live status">
+    After connecting, Cevexa shows **Players online**, your server **Join code** (with one-click copy), **API budget left**, and **Last synced**. Click **Sync now** anytime to force an immediate refresh.
+  </Step>
+</Steps>
+
+## Connection statuses
+
+| Status | What it means | What to do |
+|---|---|---|
+| **Connected** | Cevexa is receiving live telemetry from the PRC API. | No action needed. |
+| **Not connected** | No Server-Key is currently saved for this Server. | Click **Connect ER:LC server** and enter your Server-Key. |
+| **Invalid Server-Key** | PRC rejected the stored Server-Key. | Click **Rotate Server-Key** and paste an updated key from ER:LC API access. |
+| **Server offline** | No players are currently active on your private server in PRC. | Telemetry updates automatically as soon as someone joins in-game. |
+| **Rate limited** | The PRC API rate limit was temporarily reached. | Wait until the reset time shown in the banner or increase your **Polling interval (seconds)**. |
+| **PRC API error** | The upstream PRC service returned a temporary error. | Click **Sync now** after a few moments. |
+
+## Live server telemetry
+
+The **Live server telemetry** panel groups active server state into four tabs:
+
+<Tabs>
+  <Tab title="Players">
+    Browse every player currently in-game with **Player**, **Permission**, **Callsign**, and **Team**. Use the search box to filter by username, ID, callsign, or team.
+  </Tab>
+  <Tab title="Queue">
+    See players waiting in the private server join queue when the server is full.
+  </Tab>
+  <Tab title="Vehicles">
+    Inspect currently spawned in-game vehicles and their owner (`Owner`).
+  </Tab>
+  <Tab title="Modcalls">
+    Track active incoming in-game moderator calls, including whether a call is **Unclaimed** or claimed by staff.
+  </Tab>
+</Tabs>
+
+## Sync settings
+
+Under **ER:LC sync settings**, administrators can configure:
+
+- **Polling interval (seconds)** — how often Cevexa refreshes telemetry in the background (minimum `15` seconds to respect PRC API limits).
+- **Track modcalls on active shifts** — correlates verified PRC modcalls with active staff shifts when Roblox accounts are linked.
+
+## Logs and remote server commands
+
+Open **Logs & remote actions** from the ER:LC page to review server history and run moderated in-game commands.
+
+<Frame caption="ER:LC logs and allowlisted remote server command runner">
+  ![ER:LC logs and remote actions](/images/docs/erlc-logs.png)
+</Frame>
+
+- **Log tabs:** **Commands**, **Kills**, **Joins & leaves** (**Joined** / **Left**), and **Bans**, filterable by player name, **Roblox ID**, or command text.
+- **Remote server command:** Only allowlisted commands are permitted: `:h`, `:m`, `:pm`, `:kick`, `:ban`, `:unban`, `:mod`, and `:unmod`.
+- **Mandatory confirmation & audit trail:** Every remote command opens a **Confirm remote ER:LC command** dialog showing the exact **Command to execute:** preview before running on your live server, and records an entry in the Cevexa [Audit Log](/en/modules/audit-log).
+
+## Key rotation and disconnecting
+
+- Click **Rotate Server-Key** anytime to replace the stored key without disconnecting history or shift records.
+- Click **Disconnect** to remove the ER:LC link and delete the stored encrypted Server-Key. Existing shift records remain preserved (see [Shifts & Patrols](/en/modules/shifts-and-patrols)).

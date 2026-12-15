@@ -1,0 +1,50 @@
+---
+title: "Workflows Overview"
+description: "Build typed automation pipelines connecting Discord events, applications, tickets, staff operations, timed delays, and human approval gates."
+---
+
+## What are Workflows?
+
+**Workflows** let you automate multi-step community and staff processes across Cevexa without writing external bots or scripts. Every workflow combines a **Trigger**, optional **Conditions**, and **Ordered steps** — with versioned publishing, cooldowns, and step-by-step execution traces.
+
+<Frame caption="Workflow editor showing the Trigger, Conditions, and Ordered steps builder">
+  ![Workflow editor in Cevexa](/images/docs/workflows-editor.png)
+</Frame>
+
+<Note>
+  **Who can use Workflows?** Members with **View** permission can inspect saved workflows, run history, and pending approval details. Creating, editing, publishing versions, running test executions, changing limits, and approving or rejecting runs require **Manage** access on Workflows (or Workspace **Owner** / **Administrator**).
+</Note>
+
+## Building and publishing a workflow
+
+<Steps>
+  <Step title="Create a draft workflow">
+    Open **Workflows** in your Server sidebar and click **New workflow**. Enter a **Workflow name**, pick the **Trigger event**, and add an optional **Description**.
+  </Step>
+  <Step title="Configure Trigger, Conditions, and Steps">
+    In the **Editor** tab, refine **1. Trigger**, add **2. Conditions** joined by **AND** or **OR**, and build **3. Ordered steps** from top to bottom. Your changes save as an editable draft.
+  </Step>
+  <Step title="Verify with Test run">
+    Click **Test run** at the top of the editor and switch to the **History** tab to inspect inputs, outputs, and step status in the **Step execution inspector**.
+  </Step>
+  <Step title="Publish an immutable version">
+    Click **Publish version** to snapshot your draft as an immutable version (`Published v1`, `v2`, ...) for live events, and toggle **Enabled** when ready.
+  </Step>
+</Steps>
+
+## Workspace tabs & run statuses
+
+Inside any workflow, switch between three workspace tabs:
+
+- **Editor** — design the trigger, conditions, and ordered steps.
+- **History** — monitor **Execution runs** and open the **Step execution inspector** to trace each step, see retry attempt counts, or click **Retry run** / **Cancel run**. Run statuses include **Queued**, **Running**, **Waiting delay**, **Waiting approval**, **Completed**, **Failed**, and **Cancelled**.
+- **Settings** — tune **Per-entity cooldown (seconds)**, **Max concurrent runs**, and **Stop workflow if a step fails permanently**, or delete the workflow under **Danger zone**.
+
+<CardGroup cols={2}>
+  <Card title="Triggers & Conditions" icon="bolt" href="/en/modules/workflows-triggers">
+    All 12 typed platform, Discord, and cron triggers plus AND/OR condition operators.
+  </Card>
+  <Card title="Actions & Approvals" icon="list-check" href="/en/modules/workflows-actions">
+    All 10 ordered step actions, delays, human approval gates, and HTTPS webhook safeguards.
+  </Card>
+</CardGroup>

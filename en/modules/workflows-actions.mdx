@@ -1,0 +1,43 @@
+---
+title: "Actions & Approvals"
+description: "Chain ordered Discord, staff, ticket, timed delay, approval gate, and HTTPS webhook steps in your workflows."
+---
+
+## What are Workflow Steps & Approvals?
+
+In section **3. Ordered steps** of the workflow editor, steps run sequentially from top to bottom. Reorder steps anytime with **Move step up** and **Move step down**, and inspect every step's trace in **History**.
+
+## Available step types
+
+<Tabs>
+  <Tab title="Discord & Messages">
+    | Step type | What it does |
+    |---|---|
+    | **Assign Discord role** | Assigns a selected **Discord role** to the user identified by **Target Discord ID field**. |
+    | **Remove Discord role** | Removes a selected **Discord role** from the target user. |
+    | **Send message** | Posts to a **Target channel** using a saved **Message template** or inline **Message text**. |
+    | **Send direct message** | Sends a **Direct message body** directly to the target Discord user. |
+  </Tab>
+  <Tab title="Staff & Tickets">
+    | Step type | What it does |
+    |---|---|
+    | **Create staff profile** | Creates a staff profile with a **Department rank**, **Initial status**, and optional **Callsign pattern**. |
+    | **Update staff rank** | Applies a **Rank action** (**Promoted**, **Demoted**, or **Transferred**) and can **Sync mapped Discord roles**. |
+    | **Create ticket** | Opens a ticket automatically in a selected **Ticket category** with a configured **Ticket subject**. |
+  </Tab>
+  <Tab title="Delays, Approvals & Webhooks">
+    | Step type | What it does |
+    |---|---|
+    | **Delay execution** | Pauses the workflow for **Delay duration (minutes)** — bounded between `1` minute and `30` days (`43,200` minutes). |
+    | **Require approval** | Pauses the run until an authorized reviewer approves or rejects it in **Pending approvals**. |
+    | **Call HTTPS webhook** | Sends a request to a strictly public `https://` **HTTPS Webhook URL** (with optional **Encrypted secret field**). Local addresses and plain HTTP are blocked. |
+  </Tab>
+</Tabs>
+
+## Human approval gates
+
+When a run reaches a **Require approval** step, execution pauses with status **Waiting approval** and creates an item on the **Pending approvals** tab of **Workflows**:
+
+- **Reviewer scope:** require either a **Required workspace role** (**Administrator** or **Owner**) or an optional **Approver Discord role**, plus an **Expires after (hours)** timeout and **Approval instructions** explaining what to check.
+- **Decisions:** reviewers click **Approve** or **Reject** and may add an optional **Decision comment** saved to the [Audit Log](/en/modules/audit-log).
+- **Approval statuses:** **Pending**, **Approved**, **Rejected**, or **Expired**. Approving resumes the remaining ordered steps; rejecting or expiring halts the run.

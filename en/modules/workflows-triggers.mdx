@@ -1,0 +1,50 @@
+---
+title: "Triggers & Conditions"
+description: "Choose from 12 typed platform, Discord, or cron triggers and filter executions with AND/OR payload conditions."
+---
+
+## What are Workflow Triggers & Conditions?
+
+Every Cevexa workflow starts from a strongly typed **Trigger** event and can optionally check **Conditions** against the event payload before running any step. If no conditions are configured, the workflow executes every time its trigger fires.
+
+## Available triggers
+
+Select one **Trigger event** in section **1. Trigger** of the workflow editor:
+
+<Tabs>
+  <Tab title="Discord & Schedule">
+    - **Discord: Member joined** — runs when a new member joins the linked Discord server.
+    - **Discord: Role added** — runs when a Discord role is assigned to a member; supports an optional **Specific role filter** (**Any Discord role** by default).
+    - **Schedule: Cron** — runs on a recurring 5-field **Cron schedule (UTC)** (for example, `0 12 * * *`).
+  </Tab>
+  <Tab title="Applications & Staff">
+    - **Application: Submitted** — runs when a user submits an application form.
+    - **Application: Approved** — runs when a reviewer approves a submission.
+    - **Application: Rejected** — runs when a reviewer rejects a submission.
+    - **Staff: Promoted** — runs when a staff member receives a promotion.
+    - **LOA: Approved** — runs when a Leave of Absence request is approved.
+  </Tab>
+  <Tab title="Tickets, Moderation & Status">
+    - **Ticket: Opened** — runs when a new support ticket is opened.
+    - **Ticket: Closed** — runs when a ticket is closed.
+    - **Moderation: Case created** — runs when a moderation case is logged.
+    - **Status: Incident created** — runs when a new status incident is published.
+  </Tab>
+</Tabs>
+
+## Filtering with Conditions
+
+In section **2. Conditions**, click **Add condition** to require rules before steps start:
+
+- **Condition combinator:** choose **AND** (all rules must pass) or **OR** (any rule may pass).
+- **Rule fields:** pick a **Payload field** (for example, form slug or target user context), choose an **Operator**, and set the **Expected value**.
+
+| Operator | When it matches |
+|---|---|
+| **Equals** | Payload field matches the expected value exactly. |
+| **Does not equal** | Payload field differs from the expected value. |
+| **Contains** | Payload field contains the specified substring or item. |
+| **In list (comma-separated)** | Payload field matches any item in a comma-separated list. |
+| **Greater than** | Numeric payload field is strictly greater than the expected value. |
+| **Less than** | Numeric payload field is strictly less than the expected value. |
+| **Has Discord role** | Target member currently holds the specified Discord role. |

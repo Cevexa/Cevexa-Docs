@@ -1,0 +1,48 @@
+---
+title: "Security Center"
+description: "Protect your Discord community with anti-raid velocity detection, permission and webhook alerts, previewed emergency lockdowns, and restorable configuration snapshots."
+---
+
+## What is Security Center?
+
+**Security Center** brings defensive Discord monitoring, emergency channel lockdown with safe rollback, and immutable configuration snapshots into one module under **Discord** in your Server dashboard.
+
+<Frame caption="Security Center showing lockdown status, safeguard notice, and the security incident timeline">
+  ![Security Center dashboard](/images/docs/security-center.png)
+</Frame>
+
+<Note>
+  **Who can use Security Center?** Members with **View** access on Security can inspect incidents, policy rules, and saved snapshots. Changing anti-raid policies, updating incident statuses, activating or lifting lockdowns, and creating or restoring snapshots require **Manage** access (or Workspace **Owner** / **Administrator**).
+</Note>
+
+## Emergency lockdown & incident timeline
+
+On the **Lockdown & incidents** tab, you can react immediately to active raids or suspicious bursts:
+
+<Steps>
+  <Step title="Preview affected channels">
+    Click **Preview & activate lockdown** to inspect every Discord channel that will have sending messages restricted (**Will deny SendMessages**) or is **Already restricted**.
+  </Step>
+  <Step title="Confirm with an incident reason">
+    Enter a clear **Incident reason**, check the confirmation box, and click **Activate lockdown**. Cevexa automatically saves a **Pre-lockdown** configuration snapshot before applying channel overwrites.
+  </Step>
+  <Step title="Manage incidents & lift lockdown">
+    Review alerts in the **Security incident timeline** (**Join raid**, **Message spam burst**, **Suspicious role / permission change**, **Webhook activity alert**, **Emergency lockdown**) and mark them **Mitigate**, **Resolve**, or **False positive**. When safe, click **Lift lockdown** to restore prior channel permission overwrites.
+  </Step>
+</Steps>
+
+## Anti-raid & security policy
+
+Open the **Anti-raid & policy** tab to tune automated detection:
+
+- **Security alerts & monitoring** — route alerts to a **Security alert channel**, enable **Monitor dangerous role & permission escalations** (detects grants of Administrator, Manage Guild, Manage Roles, or Manage Webhooks), and enable **Monitor webhook creation & updates**.
+- **Join velocity anti-raid** — enable **Join-raid detection** with a custom **Join threshold (members)** and **Time window (seconds)** to open a security incident automatically during raid waves.
+- **Trusted exemptions & lockdown scope** — exempt **Trusted Discord roles** and **Trusted Discord user IDs**, and limit **Target lockdown channels** (leave blank to target **All public channels**).
+
+## Configuration snapshots
+
+Open **Config snapshots** to protect your workspace and Discord setup before major edits:
+
+- **Create snapshot** — enter a **Snapshot label** (source **Manual**) to freeze current module configs, module permissions, and Discord baseline data.
+- **Automatic safeguards** — Cevexa creates automatic **Pre-lockdown** snapshots before emergency lockdowns and **Pre-restore** backups before applying any rollback.
+- **Restore** — restoring any snapshot shows a confirmation dialog and guarantees a fresh **Pre-restore** backup first so you can never lose your current configuration.

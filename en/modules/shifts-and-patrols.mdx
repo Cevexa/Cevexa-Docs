@@ -1,0 +1,53 @@
+---
+title: "Shifts & Patrols"
+description: "Clock in from Discord or the dashboard, track breaks, review ER:LC-verified patrol time, and enforce period activity quotas."
+---
+
+## What are Shifts & Patrols?
+
+**Shifts & Patrols** gives your staff team a unified way to clock in, take breaks, clock out, and track active duty minutes across both **Discord** and your **Cevexa Server dashboard**. Every shift records an explicit verification source so leaders know whether time was logged manually or verified by live ER:LC presence.
+
+<Frame caption="Shifts & patrols view showing the shift starter, summary metrics, and shift history table">
+  ![Shifts and patrols dashboard](/images/docs/erlc-shifts.png)
+</Frame>
+
+<Note>
+  **Who can manage shifts?** Staff members with **View** access can inspect shifts and manage their own clock-in/clock-out session. Administrators (or users with **Manage** permission on Shifts) can void shifts and configure quotas, auto-close limits, and Discord log channels.
+</Note>
+
+## Shift verification sources
+
+Cevexa labels every shift with how it was recorded — never guessing or inflating unverified time:
+
+| Source badge | How it works |
+|---|---|
+| **Discord manual** | Started and tracked via `/shift` commands in Discord. |
+| **Web manual** | Clocked in and managed directly from the dashboard. |
+| **ER:LC verified** | Linked with live in-game presence (and modcalls when enabled) from a connected [ER:LC server](/en/modules/erlc-integration). |
+
+## Clocking in and managing breaks
+
+You can run shifts either in Discord using slash commands or from the web dashboard.
+
+<Tabs>
+  <Tab title="Discord (/shift)">
+    - `/shift start` — clock in with optional `unit` (callsign or division) and `notes`.
+    - `/shift break` — pause or resume your active shift (`Toggle`, `Start break`, or `End break`).
+    - `/shift end` — clock out with optional closing `notes`.
+    - `/shift status` — inspect your active shift, elapsed duty time, break duration, and interactive buttons.
+  </Tab>
+  <Tab title="Web dashboard">
+    1. Open **Shifts & patrols** in your Server dashboard sidebar.
+    2. Under **Start a shift**, enter an optional **Department / Unit** (for example, `Patrol-1`, `Dispatch`, `FD`) and **Shift notes**.
+    3. Click **Start shift**.
+    4. While clocked in, your active card lets you click **Start break**, **Resume shift**, or **End shift** anytime.
+  </Tab>
+</Tabs>
+
+## History, activity minimums, and voiding
+
+Use the three tabs on **Shifts & patrols** to supervise team activity:
+
+- **Shifts & history** — search by staff name, Discord ID, or unit, and filter by **Status** (**On duty**, **On break**, **Completed**, **Voided**) or **Unit**. Administrators can click **Void** with a required reason to exclude a mistaken or duplicate shift from activity totals while preserving the audit trail.
+- **Activity & minimums** — review per-member **Shifts**, **Total time**, **Modcalls**, and **Quota status** (**Meets minimum** or **Below minimum**) across **7 days** or **30 days**.
+- **Settings** — configure the **Shift log channel** in Discord, toggle **Allow shift breaks**, set **Auto-close after (hours)** for forgotten clock-outs, and set **Period minimum (minutes)**.

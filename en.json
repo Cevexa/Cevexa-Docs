@@ -19,14 +19,16 @@
             "en/server-settings",
             "en/members-and-roles",
             "en/modules/hub-and-diagnostics",
-            "en/modules/audit-log"
+            "en/modules/audit-log",
+            "en/modules/analytics"
           ]
         },
         {
           "group": "Staff Operations",
           "pages": [
             "en/modules/applications",
-            "en/modules/staff-and-loa"
+            "en/modules/staff-and-loa",
+            "en/modules/shifts-and-patrols"
           ]
         },
         {
@@ -37,13 +39,18 @@
             "en/modules/moderation-and-automod",
             "en/modules/roles-and-welcome",
             "en/modules/streamer-and-server-logs",
-            "en/modules/status-and-incidents"
+            "en/modules/status-and-incidents",
+            "en/modules/security-center"
           ]
         },
         {
           "group": "Integrations & Automation",
           "pages": [
-            "en/platform/discord-integration"
+            "en/platform/discord-integration",
+            "en/modules/erlc-integration",
+            "en/modules/workflows-overview",
+            "en/modules/workflows-triggers",
+            "en/modules/workflows-actions"
           ]
         },
         {

@@ -19,14 +19,16 @@
             "ru/server-settings",
             "ru/members-and-roles",
             "ru/modules/hub-and-diagnostics",
-            "ru/modules/audit-log"
+            "ru/modules/audit-log",
+            "ru/modules/analytics"
           ]
         },
         {
           "group": "Работа персонала",
           "pages": [
             "ru/modules/applications",
-            "ru/modules/staff-and-loa"
+            "ru/modules/staff-and-loa",
+            "ru/modules/shifts-and-patrols"
           ]
         },
         {
@@ -37,13 +39,18 @@
             "ru/modules/moderation-and-automod",
             "ru/modules/roles-and-welcome",
             "ru/modules/streamer-and-server-logs",
-            "ru/modules/status-and-incidents"
+            "ru/modules/status-and-incidents",
+            "ru/modules/security-center"
           ]
         },
         {
           "group": "Интеграции и автоматизация",
           "pages": [
-            "ru/platform/discord-integration"
+            "ru/platform/discord-integration",
+            "ru/modules/erlc-integration",
+            "ru/modules/workflows-overview",
+            "ru/modules/workflows-triggers",
+            "ru/modules/workflows-actions"
           ]
         },
         {
