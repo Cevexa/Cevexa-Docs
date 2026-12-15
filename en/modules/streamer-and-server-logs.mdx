@@ -1,0 +1,41 @@
+---
+title: "Streamer roles and server logs"
+description: "Assign a live role when members stream and route Discord guild events to dedicated log channels."
+---
+
+Use **Streamer roles** and **Server logs** (`Platform` → `Discord`) to
+highlight active community streamers and keep transparent Discord event logs.
+
+## Streamer roles (`Streamer roles`)
+
+Automatically grant a **Live** Discord role (and optional channel announcement)
+while a member is streaming:
+
+- **Detection modes:**
+  - **Voice Go Live:** Detects when a member starts screen sharing or
+    streaming inside a Discord voice channel. Works with standard Discord
+    permissions and intents.
+  - **External stream presence (Twitch / YouTube):** Detects rich streaming
+    status on Discord profiles. Requires Discord's Presence intent to be
+    active — **Diagnostics** warns honestly if external presence detection is
+    unavailable while Voice Go Live continues working.
+  - **Both:** Combines Voice Go Live and external presence detection.
+- **Settings:** Choose the live role, whether to remove it when the stream
+  ends, an optional announcement channel with cooldown (default 60 minutes),
+  and allowed or ignored voice channels and roles.
+
+## Server logs (`Server logs`)
+
+Route Discord guild events directly into Discord channels (separate from the
+Cevexa workspace **Audit log**):
+
+- **Event categories:** Members, messages, roles, channels, voice, invites,
+  and moderation.
+- **Quick channel routing:** Assign a single channel to all event types or set
+  channels per category.
+- **Exclusions & privacy:** Ignore specific channels, roles, or users, and
+  control message-content logging. If Discord's Message Content intent is not
+  active, Diagnostics notes that message edit/delete text previews are
+  unavailable while structural event logs still work.
+- **Permissions:** Requires **Manage Webhooks** if webhook-based delivery is
+  enabled — use **Re-authorize permissions** in Diagnostics if prompted.

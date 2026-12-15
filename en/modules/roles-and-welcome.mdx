@@ -1,0 +1,40 @@
+---
+title: "Auto roles, self roles, and welcome"
+description: "Assign roles automatically on join, build self-role menus, and customize welcome and goodbye messages."
+---
+
+Automate member onboarding with **Auto-roles**, **Self-roles**, and
+**Welcome & goodbye** (`Platform` → `Discord`).
+
+## Auto-roles (`Auto-roles`)
+
+Automatically assign Discord roles when a new member joins your guild:
+
+- Create ordered rules with one or more target roles.
+- Add optional conditions: **delay** in seconds, **minimum Discord account
+  age**, **ignore bots**, and **exempt roles**.
+- Click **Validate roles** to verify that every configured role is below the
+  Cevexa bot's highest role and is not managed by another integration.
+
+## Self-role menus (`Self-roles`)
+
+Let members pick their own Discord roles using interactive buttons or select
+menus:
+
+- Connect a published **Interactive menu** or message panel to safe
+  self-assignable roles.
+- Configure single-select, multi-select, min/max selections, mutually exclusive
+  role groups, prerequisite roles, and toggle-on-click behavior.
+- Cevexa automatically blocks assigning roles that sit above the bot or are
+  managed by external integrations.
+
+## Welcome & goodbye (`Welcome & goodbye`)
+
+Greet arriving members and log departures in dedicated Discord channels:
+
+- Choose separate **Welcome** and **Goodbye** target channels.
+- Link any **Message Composer** template (Embeds or Components V2) with
+  dynamic placeholders (`{{user.mention}}`, `{{user.name}}`,
+  `{{guild.memberCount}}`).
+- Use **Send test message** to preview the live output in a Discord channel
+  before enabling.

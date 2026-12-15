@@ -1,11 +1,12 @@
 ---
 title: "Connect Discord"
-description: "Connect a Discord guild to a Cevexa Server or Department: invite the bot, what it asks for, and what you see."
+description: "Connect a Discord guild to a Cevexa Server or Department, review bot permissions, and run diagnostics."
 ---
 
 Connecting a Discord guild links it to a Cevexa Server or Department so the
-guild works with Cevexa. You can connect a guild while creating a Server
-(**Start with Discord**) or later from the object's **Integrations** page.
+guild works with Cevexa modules. You can connect a guild while creating a
+Server (**Start with Discord**) or later from the object's **Integrations**
+page.
 
 ## Before you start
 
@@ -22,9 +23,11 @@ was more than 24 hours ago.
    guilds that are already connected are marked and can't be picked (a
    Discord guild can only be linked to one Cevexa object at a time).
 2. **Add the Cevexa bot.** If the bot is not in the guild yet, you get an
-   install link — open it and add the bot. The invite asks for **no special
-   permissions**: Cevexa only needs to be present in the guild to connect it
-   and answer its commands.
+   install link — open it and add the bot. The invite requests Cevexa's base
+   Discord permissions (`1391837965462`): View Channels, Send Messages, Send
+   Messages in Threads, Manage Messages, Embed Links, Attach Files, Read
+   Message History, Manage Channels, Manage Threads, Manage Roles, View Audit
+   Log, Kick Members, Ban Members, and Moderate Members.
 3. **Done automatically.** As soon as the bot is in, the connection finishes
    on its own — the page completes by itself, you don't need to press
    anything else. If the bot was already in the guild, the connection
@@ -34,6 +37,24 @@ A connection you leave unfinished expires after **15 minutes**. If that
 happens, or you closed the page, you can pick it up again from **Pending
 connections** on the main dashboard page (the list of your Servers and
 Departments) — or just start over.
+
+## Sync, diagnostics, and re-authorizing permissions
+
+On the **Integrations** page (`Platform` → `Discord`), you can inspect live
+readiness at any time:
+
+- **Sync roles & channels** refreshes the cached list of Discord channels,
+  roles, and bot permissions used across all module configurators.
+- **Permissions & intent diagnostics** checks bot presence, the bot's highest
+  role position, active Discord Gateway intents, and per-module readiness.
+- **Re-authorize permissions** opens a Discord authorization link pre-filled
+  with the permissions needed by your enabled modules (for example, adding
+  **Manage Webhooks** for Server logs) without breaking your existing
+  connection.
+- **Role hierarchy check:** In the synced **Roles** list, roles positioned
+  above the Cevexa bot are marked **Above bot** and integration-owned roles
+  are marked **Managed** — move the Cevexa bot role higher in Discord Server
+  Settings if you want Cevexa to assign or remove those roles.
 
 ## After connecting
 

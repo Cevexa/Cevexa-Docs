@@ -1,0 +1,39 @@
+---
+title: "Audit log"
+description: "Track workspace changes, filter events by module or actor, and export Cevexa audit history."
+---
+
+The **Audit log** records administrative and module actions inside your Cevexa
+Server or Department — such as member role changes, invitations, integration
+connections, module updates, and permission changes.
+
+## Audit log vs. Discord Server logs
+
+Cevexa separates workspace governance from Discord channel event feeds:
+
+- **Audit log** (`Audit log` in the main Server menu): Records actions
+  performed inside Cevexa across the dashboard and bot. Viewable and
+  exportable inside the dashboard.
+- **Server logs** (`Platform` → `Discord` → `Server logs`): Sends Discord
+  guild events (messages deleted/edited, member joins/leaves, role and
+  channel changes) to channels in your Discord guild. See
+  [Streamer roles and server logs](/en/modules/streamer-and-server-logs).
+
+## Filtering and searching
+
+Open **Audit log** in your workspace sidebar. You can filter entries by:
+
+- **Search text** (summary or target)
+- **Module** (for example `tickets`, `moderation`, `applications`, `audit`)
+- **Action** and **Outcome** (`success`, `failure`, `denied`)
+- **Source** (`web`, `discord`, `worker`, `system`)
+- **Actor** and **Date range**
+
+Each row displays the timestamp, actor, action, target, source, outcome badge,
+and expandable event details.
+
+## Exporting audit history
+
+Users with **manage** permission on the `audit` module can export the
+filtered audit log in **JSON** or **CSV** format directly from the Audit log
+page.

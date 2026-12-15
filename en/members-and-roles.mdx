@@ -1,19 +1,20 @@
 ---
 title: "Members and roles"
-description: "Who can see and change what on a Cevexa Server or Department."
+description: "Invite team members, change roles, transfer ownership, and configure module access on a Cevexa Server or Department."
 ---
 
 Every Cevexa Server and Department has its **members** — the people who can
-open it in the dashboard. Each member has one role. You can see the member
-list on the object's **Members** page.
+open it in the dashboard. Each member has a workspace role and optional
+per-module access overrides. Manage everything from the object's **Members**
+page.
 
 ## Roles
 
 | Role | Can do |
 |---|---|
-| **Owner** | Everything. Manage settings, integrations and Departments, convert the object's type, delete it. Every object has exactly one owner — the person who created it. |
-| **Administrator** | Edit the object's settings (name, description, icon), connect and disconnect Discord, create Departments, attach and detach them. |
-| **Member** | View the object: its overview, members list, Departments and integrations. |
+| **Owner** | Everything. Manage settings, integrations, invitations, members, module permissions, and Departments, convert the object's type, transfer ownership, or delete the object. Every object has exactly one owner. |
+| **Administrator** | Edit the object's settings (name, description, icon), connect and disconnect Discord, create and revoke invitations, manage `member`-role members, create/attach/detach Departments, and manage module permission overrides. |
+| **Member** | View the object and access any modules where they have **view** or **manage** access. |
 
 ## What membership means
 
@@ -26,9 +27,36 @@ list on the object's **Members** page.
   Department's card (name, icon, whether Discord is connected) plus whether
   they have a role in it — but nothing inside the Department itself.
 
-## Changing roles
+## Inviting members
 
-Role management in the dashboard is not available yet — the Members page
-today shows the list of members and their roles. **Not implemented:** adding
-members or changing roles from the UI. The person who creates a Server or
-Department is its owner automatically.
+Owners and Administrators can open **Members** and create invitation links:
+
+1. Choose the workspace role granted on join (**Member** or **Administrator**).
+2. Set an expiration window and optional maximum number of uses.
+3. Optionally restrict the invitation to a specific Discord user ID so only
+   that account can accept it.
+4. Copy and share the invite link. Anyone who opens it signs in with Discord
+   and confirms joining the workspace. Active invites can be revoked at any
+   time.
+
+## Changing roles, removing members, and leaving
+
+- **Owners** can promote a `member` to `administrator` or demote an
+  `administrator` back to `member`.
+- **Administrators** can remove `member`-role users.
+- Any non-owner member can **Leave** the Server or Department from the Members
+  page. An Owner must transfer ownership or delete the object first.
+
+## Transferring ownership
+
+The current **Owner** can transfer ownership to another existing member from
+the **Members** page by selecting the target member and typing the exact
+Server or Department name to confirm. The previous owner automatically becomes
+an **Administrator**.
+
+## Per-module permissions
+
+Workspace roles are separate from per-module access and Department RP ranks.
+Administrators and Owners can open **Modules** → **Permissions** on any module
+to grant or restrict **none**, **view**, or **manage** access for individual
+workspace members or for specific Discord roles.

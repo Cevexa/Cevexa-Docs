@@ -1,0 +1,55 @@
+---
+title: "Messages and interactive menus"
+description: "Build Discord Embeds and Components V2 templates, preview limits, publish messages, and create multi-view interactive menus."
+---
+
+**Messages** and **Interactive menus** form the shared publishing engine used
+across Cevexa — from announcements and ticket panels to self-role menus and
+welcome messages.
+
+## Message Composer (`Messages`)
+
+Open **Messages** in your Server sidebar to create, edit, version, and
+publish message templates.
+
+### Two Discord payload modes
+
+| Mode | Best for | Key Discord limits |
+|---|---|---|
+| **Classic Embeds** | Traditional message content + up to 10 embeds + up to 5 button/select ActionRows | Message content ≤ 2,000 chars; combined embed text ≤ 6,000 chars |
+| **Components V2** | Modern Discord layouts with Containers (accent color, spoiler), Sections (text + thumbnail/button), Text Displays, Media Galleries (1–10 items), Separators, and ActionRows | Up to **40 total components** and **4,000 combined characters** across text blocks |
+
+Because Discord does not allow converting a live message between Classic
+Embeds and Components V2 after publishing, choose your mode before publishing.
+
+### Safe variables and preview
+
+- Insert dynamic placeholders such as `{{user.mention}}`, `{{user.name}}`,
+  `{{server.name}}`, `{{guild.name}}`, and `{{date.iso}}` directly from the
+  editor.
+- The live split-pane preview shows your message as it will appear in Discord,
+  with real-time character and component counters.
+- By default, published messages disable mass pings (`@everyone`/`@here`)
+  unless you explicitly allow them.
+
+### Publishing, versioning, and editing
+
+1. Save drafts safely with optimistic version checks.
+2. **Publish version** to snapshot an immutable template version.
+3. Choose a Discord channel and click **Publish** to post the message.
+4. Update or delete previously published messages directly from the **Published**
+   list without losing your template history.
+
+## Interactive menus (`Interactive menus`)
+
+Open **Interactive menus** to build multi-step, button-driven or select-driven
+Discord menus (for example, department directories, info hubs, or self-role
+selectors):
+
+- Define named views (starting from `root`) and link each view to a message
+  template or custom layout.
+- Bind buttons and select menus to actions: **navigate to another view**,
+  **toggle a Discord role**, **open a ticket**, **launch an application**, or
+  **send an ephemeral response**.
+- **Publish version** and attach the menu to a channel message. Members can
+  browse views seamlessly in Discord.

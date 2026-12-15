@@ -1,0 +1,30 @@
+---
+title: "Status and incidents"
+description: "Publish service incidents, post timeline updates in Discord threads, schedule maintenance, and resolve outages."
+---
+
+**Status & incidents** (`Platform` → `Discord` → `Status & incidents`) helps
+you communicate service outages, degraded performance, and scheduled
+maintenance to your community in Discord.
+
+## Creating and updating incidents
+
+Manage incidents from the **Status & incidents** page or directly in Discord
+using `/status`:
+
+- `/status list` — view recent incidents
+- `/status create` — open a new incident with a title, severity, category
+  (`service`, `api`, `network`, `database`, `maintenance`), and initial
+  description
+- `/status update` — append a timestamped update (e.g. investigating,
+  identified, monitoring) and post to the incident's Discord thread
+- `/status resolve` — mark the incident resolved with an optional summary
+
+## Discord publishing and webhooks
+
+- Choose a target Discord channel, optional ping role, and localized incident
+  descriptions.
+- Each incident creates a Discord status card with a thread follow-up so
+  members can subscribe to updates without cluttering the main channel.
+- If you prefer posting status cards through a dedicated Discord webhook,
+  configure the webhook URL privately inside the module's secret settings.

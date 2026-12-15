@@ -1,13 +1,13 @@
 ---
 title: "FAQ"
-description: "Common questions about Cevexa Servers, Departments and Discord connections."
+description: "Common questions about Cevexa Servers, Departments, Discord permissions, and modules."
 ---
 
 ## What is the difference between a Discord guild and a Cevexa Server?
 
 A Discord guild lives in Discord. A Cevexa Server is your community's object
 in Cevexa — it can be *connected* to one Discord guild, but it also has its
-own members, roles and settings. Deleting one never deletes the other.
+own members, roles, modules, and settings. Deleting one never deletes the other.
 
 ## How many Discord guilds can I connect?
 
@@ -26,20 +26,41 @@ sign-in.
 
 ## Does the Cevexa bot need permissions in my guild?
 
-No. The invite asks for no special permissions — the bot only needs to be in
-the guild for the connection to work and to answer its commands.
+Yes. When you invite the Cevexa bot, the invite link requests a base set of
+Discord permissions (`1391837965462`) so core community modules work out of
+the box:
+
+- **Messaging & channels:** View Channels, Send Messages, Send Messages in
+  Threads, Manage Messages, Embed Links, Attach Files, Read Message History,
+  Manage Channels, Manage Threads
+- **Roles & logs:** Manage Roles, View Audit Log
+- **Moderation:** Kick Members, Ban Members, Moderate Members (Timeout)
+
+If a specific module needs additional permissions (for example, **Manage
+Webhooks** for Server logs) or if a permission was unchecked during setup,
+open **Integrations** → **Permissions & intent diagnostics** in your workspace
+to see exactly which checks are missing and use **Re-authorize permissions** to
+grant them without disconnecting your guild.
 
 ## What happens if the bot is kicked from my guild?
 
 Your connection is kept and shows as **Bot removed**. Re-add the bot with
 **Add Cevexa again** on the Integrations page and it becomes active again —
-your members and settings are untouched.
+your members, module settings, and data are untouched.
 
 ## What's the difference between Standard and Plus?
 
-Cevexa has two bot variants — Standard and Plus. Plus adds extra features on
-top of the standard set. If both bots are in your guild, removing one does
-not break the connection as long as the other is still installed.
+Cevexa has two bot variants — Standard and Plus. If both bots are in your
+guild, removing one does not break the connection as long as the other is
+still installed.
+
+## Can I invite teammates and manage roles in Cevexa?
+
+Yes. Open **Members** in your Server or Department to create invitation links
+(as **Member** or **Administrator**), change member roles, remove members, or
+transfer ownership. You can also grant fine-grained **none**, **view**, or
+**manage** access per module in **Modules** → **Permissions**. See
+[Members and roles](/en/members-and-roles).
 
 ## Can a Department have its own Departments?
 
@@ -53,5 +74,6 @@ removes the Server itself, its members and its integrations.
 
 ## Is ER:LC supported?
 
-Not yet. The dashboard shows the ER:LC integration as "not available yet" —
-it is planned, and your ER:LC connections will appear there when it ships.
+Not yet. The dashboard shows the ER:LC integration as not available yet — it
+is planned, and your ER:LC connections and patrol tools will appear there when
+it ships.

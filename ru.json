@@ -22,6 +22,21 @@
           ]
         },
         {
+          "group": "Модули",
+          "pages": [
+            "ru/modules/hub-and-diagnostics",
+            "ru/modules/audit-log",
+            "ru/modules/messages-and-menus",
+            "ru/modules/applications",
+            "ru/modules/staff-and-loa",
+            "ru/modules/tickets",
+            "ru/modules/moderation-and-automod",
+            "ru/modules/roles-and-welcome",
+            "ru/modules/streamer-and-server-logs",
+            "ru/modules/status-and-incidents"
+          ]
+        },
+        {
           "group": "Помощь",
           "pages": [
             "ru/faq",

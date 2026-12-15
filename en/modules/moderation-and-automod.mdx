@@ -1,0 +1,43 @@
+---
+title: "Moderation and AutoMod"
+description: "Issue and track moderation cases, review appeals, run /mod commands, and configure automated AutoMod protection."
+---
+
+**Moderation** (`Platform` → `Discord` → `Moderation`) combines structured
+case tracking, user appeals, Discord slash commands, and automated AutoMod
+rules.
+
+## Cases and `/mod` commands
+
+Moderators can issue actions from the dashboard or in Discord using `/mod`:
+
+- `/mod warn` — record a formal warning
+- `/mod timeout` — apply a timed mute (e.g. `10m`, `1h`, `1d`)
+- `/mod kick` — remove a member from the guild
+- `/mod ban` / `/mod unban` — ban or unban a user
+- `/mod case` / `/mod history` — inspect a specific case number or a member's
+  previous punishments
+
+Every action creates a sequentially numbered case (`#1`, `#2`, …) with
+moderator, target, reason, evidence, status (`active`, `revoked`, `expired`,
+`appealed`), and optional DM notice. Both Discord permissions and Cevexa
+module permissions are checked before executing any command.
+
+## Bulk actions and appeals
+
+- **Bulk moderation:** Select multiple cases for bulk updates with an explicit
+  confirmation step.
+- **Appeals:** Review user-submitted punishment appeals in the **Appeals**
+  tab and **Approve** or **Deny** them with a decision note.
+
+## AutoMod rules
+
+Configure automated filters in the **AutoMod** tab:
+
+- **Spam & flood** message rate thresholds
+- **Repeated mentions** caps
+- **Blocked links and Discord invites** with domain/invite allowlists
+- **Custom word filters**
+- **Escalation ladder:** Strike points accumulate across rules and trigger
+  configured steps (`warn` → `timeout` → `kick` → `review_flag`)
+- **Exemptions:** Exclude trusted Discord roles or channels

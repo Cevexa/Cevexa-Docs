@@ -1,0 +1,42 @@
+---
+title: "Tickets"
+description: "Set up ticket categories, publish Discord ticket panels, handle /ticket commands, and export HTML transcripts."
+---
+
+**Tickets** (`Platform` → `Discord` → `Tickets`) gives your community
+private support channels in Discord with intake questions, role rules,
+claiming, and full transcripts.
+
+## Categories and settings
+
+- **Categories:** Create one or more ticket types (for example `support`,
+  `report`, `appeal`) with a display name, emoji, Discord category channel,
+  channel naming pattern (such as `ticket-{number}`), and per-user open
+  limit.
+- **Roles:** Configure **open roles** (who can open a ticket), **claim roles**
+  (staff allowed to claim/handle tickets), and **ping roles** (notified when a
+  ticket opens).
+- **Modal intake questions:** Add up to 5 questions shown in a Discord modal
+  when a member opens a ticket.
+- **Quotas & blocked users:** Set guild-wide open limits and block abusive
+  users from opening tickets.
+
+## Ticket panels
+
+Create a **Ticket panel** linking one or more categories to a Message Composer
+template (button row or select menu) and publish it to any Discord channel.
+
+## Managing tickets in Discord and the dashboard
+
+Staff can manage active tickets directly in Discord using panel buttons or
+`/ticket` subcommands (`claim`, `unclaim`, `assign`, `close`, `reopen`,
+`archive`, `add-member`, `remove-member`, `transcript`), or from the
+**Tickets** dashboard page:
+
+- **Claim / Assign:** Track which staff member owns the ticket and measure
+  response times.
+- **Close / Reopen / Archive:** Close with an optional reason, reopen if
+  needed, or archive and clean up the Discord channel.
+- **HTML transcripts:** Closed/archived tickets generate a sanitized HTML
+  transcript posted to your configured transcript channel and viewable in the
+  dashboard.
