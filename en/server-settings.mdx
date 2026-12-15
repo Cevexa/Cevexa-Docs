@@ -1,54 +1,55 @@
 ---
 title: "Server settings"
-description: "What you can change on a Cevexa Server or Department: general info, parent, type conversion and deletion."
+description: "Update your Server or Department name, description, icon, parent Server, type conversion, and deletion."
 ---
 
-The **Settings** page of a Server or Department holds everything you can
-change about it. What you see depends on your role — most actions need
-**administrator** or **owner**.
+## What is General & Settings?
 
-## General
+The **General / Settings** page holds workspace-wide identity and lifecycle
+controls for your Server or Department.
 
-Administrators and owners can edit:
+**Administrators** and **Owners** can update general details and manage parent
+links on Departments. Only the **Owner** can convert an object between Server
+and Department or delete it. See [Servers and Departments](/en/platform/domain-model).
+
+## General info
+
+Administrators and Owners can edit:
 
 - **Name** — 1 to 100 characters, required.
-- **Description** — optional, up to 1000 characters.
-- **Icon URL** — optional, an `https` link to a square image shown across
-  Cevexa.
+- **Description** — optional summary up to 1,000 characters.
+- **Icon URL** — optional `https` image URL displayed across the dashboard.
 
-Press **Save** to apply or **Discard** to undo your edits.
+Click **Save** to apply your edits or **Discard** to revert them.
 
 ## Parent Server (Departments only)
 
-A Department's settings show its **parent**:
+On a Department, you can manage its organizational parent:
 
-- **Change parent** / **Attach to a Server** — pick a Server you administer
-  to link the Department under it.
-- **Detach** — remove the parent link; the Department becomes independent
-  and keeps its members and integrations.
-
-Regular Servers don't have this section — only Departments can have a
-parent.
+- **Attach to a Server / Change parent** — link the Department under a regular
+  Server where you are an Administrator or Owner.
+- **Detach** — remove the parent link. The Department becomes independent and
+  retains all members, modules, and integrations.
 
 ## Type conversion
 
-Owners can convert the object between **Server** and **Department**:
+Owners can convert between **Server** and **Department** in place:
 
-- **Convert to Department** — the Server becomes a Department; you can link
-  it to a parent now or later. If the Server still has Departments, the
-  button is blocked until they are detached or moved.
-- **Convert to Server** — the Department becomes a top-level Server and
-  loses its parent link.
+- **Convert to Department:** Turns a Server into a Department (optionally
+  attaching it to a parent Server). Blocked while the Server still has attached
+  Departments — detach or move them first.
+- **Convert to Server:** Turns a Department into a top-level Server and clears
+  its parent link.
 
-Conversion keeps everything: the object's identity, members and
-integrations stay exactly as they were.
+Conversion keeps the same workspace ID, members, module configs, and connected
+integrations.
 
 ## Danger zone
 
-**Delete Server / Delete Department** permanently removes the object, its
-members and its integrations. To confirm you must type the object's name.
-
-Deleting a **Server that has Departments** does not delete them — they are
-detached first and become independent Departments.
-
-Only the **owner** can delete an object.
+<Warning>
+  Deleting a Server or Department permanently removes the workspace, its
+  members, module configs, and integrations. Only the **Owner** can delete an
+  object, and you must type the exact workspace name to confirm. Deleting a
+  Server with attached Departments detaches those Departments first so they are
+  not deleted.
+</Warning>

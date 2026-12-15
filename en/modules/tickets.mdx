@@ -3,40 +3,60 @@ title: "Tickets"
 description: "Set up ticket categories, publish Discord ticket panels, handle /ticket commands, and export HTML transcripts."
 ---
 
-**Tickets** (`Platform` → `Discord` → `Tickets`) gives your community
-private support channels in Discord with intake questions, role rules,
-claiming, and full transcripts.
+## What is Tickets?
 
-## Categories and settings
+**Tickets** (`Platform` → `Discord` → `Tickets`) gives your community private
+Discord support channels organized across four workspace tabs: **Ticket
+queue**, **Categories**, **Panels**, and **Settings**.
 
-- **Categories:** Create one or more ticket types (for example `support`,
-  `report`, `appeal`) with a display name, emoji, Discord category channel,
-  channel naming pattern (such as `ticket-{number}`), and per-user open
-  limit.
-- **Roles:** Configure **open roles** (who can open a ticket), **claim roles**
-  (staff allowed to claim/handle tickets), and **ping roles** (notified when a
-  ticket opens).
-- **Modal intake questions:** Add up to 5 questions shown in a Discord modal
-  when a member opens a ticket.
-- **Quotas & blocked users:** Set guild-wide open limits and block abusive
-  users from opening tickets.
+Members with **View only** access on Tickets can browse the queue and
+transcripts. **Owners**, **Administrators**, and members with **Manage**
+permission on Tickets can configure categories, publish panels, claim, assign,
+close, reopen, or archive tickets. See [Messages and interactive menus](/en/modules/messages-and-menus).
 
-## Ticket panels
+## Ticket queue & live metrics (`Ticket queue`)
 
-Create a **Ticket panel** linking one or more categories to a Message Composer
-template (button row or select menu) and publish it to any Discord channel.
+Track live support performance with **Open tickets**, **Claimed**, **Avg first
+response**, and **Avg resolution**, filter by status (**Open**, **Claimed**,
+**Closed**, **Archived**, **Deleted**), and inspect sanitized HTML transcripts
+for closed tickets.
 
-## Managing tickets in Discord and the dashboard
+## Categories (`Categories`)
 
-Staff can manage active tickets directly in Discord using panel buttons or
-`/ticket` subcommands (`claim`, `unclaim`, `assign`, `close`, `reopen`,
-`archive`, `add-member`, `remove-member`, `transcript`), or from the
-**Tickets** dashboard page:
+Configure one or more ticket categories (such as Support, Report, or Appeal):
 
-- **Claim / Assign:** Track which staff member owns the ticket and measure
-  response times.
-- **Close / Reopen / Archive:** Close with an optional reason, reopen if
-  needed, or archive and clean up the Discord channel.
-- **HTML transcripts:** Closed/archived tickets generate a sanitized HTML
-  transcript posted to your configured transcript channel and viewable in the
-  dashboard.
+- **Display name, emoji, Discord category channel, and naming pattern**
+  (e.g. `ticket-{number}`)
+- **Role rules:** Who can open tickets, which staff roles can claim them, and
+  which roles get pinged on open
+- **Modal intake questions:** Up to 5 questions displayed when a user clicks a
+  panel button
+- **Per-user open cap:** Maximum simultaneous open tickets per member
+
+## Panels (`Panels`)
+
+Create a **Ticket panel** linking selected categories to a Message Composer
+template (button row or select menu), then publish it straight into a Discord
+channel.
+
+## Limits & transcripts (`Settings`)
+
+Set **Max open tickets per user**, **Max open tickets server-wide**, your
+**Transcript archive channel**, and **Generate HTML transcripts on close**.
+
+## Discord `/ticket` commands
+
+<AccordionGroup>
+  <Accordion title="/ticket claim, /ticket unclaim, /ticket assign">
+    Claim an open ticket, return it to the queue, or assign it to another staff
+    member.
+  </Accordion>
+  <Accordion title="/ticket close, /ticket reopen, /ticket archive">
+    Close with an optional reason, reopen a closed ticket, or archive the
+    ticket and remove the Discord channel while preserving its transcript.
+  </Accordion>
+  <Accordion title="/ticket add-member, /ticket remove-member, /ticket transcript">
+    Grant or revoke channel access for another user, or generate an on-demand
+    HTML transcript.
+  </Accordion>
+</AccordionGroup>

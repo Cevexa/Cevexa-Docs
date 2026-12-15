@@ -3,53 +3,75 @@ title: "Messages and interactive menus"
 description: "Build Discord Embeds and Components V2 templates, preview limits, publish messages, and create multi-view interactive menus."
 ---
 
-**Messages** and **Interactive menus** form the shared publishing engine used
-across Cevexa — from announcements and ticket panels to self-role menus and
-welcome messages.
+## What are Messages and Interactive Menus?
+
+**Messages** and **Interactive menus** form the shared Discord publishing
+engine for your workspace — powering announcements, ticket panels, role menus,
+welcome cards, and multi-step Discord navigation.
+
+**Owners**, **Administrators**, and members with **Manage** permission on
+Messages or Interactive menus can create, edit, version, and publish templates.
+Members with **View only** access can inspect drafts and published messages.
+See [Roles and welcome](/en/modules/roles-and-welcome) and
+[Tickets](/en/modules/tickets).
 
 ## Message Composer (`Messages`)
 
-Open **Messages** in your Server sidebar to create, edit, version, and
-publish message templates.
+Create templates categorized as **Announcement**, **Ticket panel**, **Role
+menu**, **Welcome**, **Goodbye**, **Application**, **Status**, or **Custom**,
+tracked through **Draft**, **Published**, and **Archived** states.
 
-### Two Discord payload modes
+<Tabs>
+  <Tab title="Embeds">
+    Traditional Discord message content (up to 2,000 characters), up to 10
+    embeds (up to 6,000 combined embed characters), and up to 5 button/select
+    action rows.
+  </Tab>
+  <Tab title="Components V2">
+    Modern Discord layouts built with Containers (accent color, spoiler),
+    Sections (text with thumbnail or button accessory), Text Displays, Media
+    Galleries (1–10 items), Separators, and ActionRows — capped at **40 total
+    components** and **4,000 combined V2 text characters**.
+  </Tab>
+</Tabs>
 
-| Mode | Best for | Key Discord limits |
-|---|---|---|
-| **Classic Embeds** | Traditional message content + up to 10 embeds + up to 5 button/select ActionRows | Message content ≤ 2,000 chars; combined embed text ≤ 6,000 chars |
-| **Components V2** | Modern Discord layouts with Containers (accent color, spoiler), Sections (text + thumbnail/button), Text Displays, Media Galleries (1–10 items), Separators, and ActionRows | Up to **40 total components** and **4,000 combined characters** across text blocks |
+<Warning>
+  Discord does not allow switching a live published message between **Embeds**
+  and **Components V2** after sending. Choose the mode before publishing.
+</Warning>
 
-Because Discord does not allow converting a live message between Classic
-Embeds and Components V2 after publishing, choose your mode before publishing.
+## Safe variables & Discord preview
 
-### Safe variables and preview
+- Insert dynamic variables such as `{{user.mention}}`, `{{user.name}}`,
+  `{{server.name}}`, `{{guild.name}}`, and `{{date.iso}}`.
+- The split-pane **Discord preview** switches between **Dark** and **Light**
+  themes and displays live character/component budget counters.
+- Mass mentions (`@everyone` / `@here`) are blocked by default unless explicitly
+  enabled.
 
-- Insert dynamic placeholders such as `{{user.mention}}`, `{{user.name}}`,
-  `{{server.name}}`, `{{guild.name}}`, and `{{date.iso}}` directly from the
-  editor.
-- The live split-pane preview shows your message as it will appear in Discord,
-  with real-time character and component counters.
-- By default, published messages disable mass pings (`@everyone`/`@here`)
-  unless you explicitly allow them.
+## Publishing & editing live messages
 
-### Publishing, versioning, and editing
-
-1. Save drafts safely with optimistic version checks.
-2. **Publish version** to snapshot an immutable template version.
-3. Choose a Discord channel and click **Publish** to post the message.
-4. Update or delete previously published messages directly from the **Published**
-   list without losing your template history.
+<Steps>
+  <Step title="Save and publish version">
+    Save your draft, then click **Publish version** to create an immutable
+    template snapshot.
+  </Step>
+  <Step title="Publish to Discord">
+    Pick a Discord channel and click **Publish** to post the message.
+  </Step>
+  <Step title="Edit or delete in place">
+    Update or delete any posted message directly from the **Published** list
+    without losing previous versions.
+  </Step>
+</Steps>
 
 ## Interactive menus (`Interactive menus`)
 
-Open **Interactive menus** to build multi-step, button-driven or select-driven
-Discord menus (for example, department directories, info hubs, or self-role
-selectors):
+Build multi-view menus (starting from `root`) and bind each **Button** or
+**Select option** to a typed action:
 
-- Define named views (starting from `root`) and link each view to a message
-  template or custom layout.
-- Bind buttons and select menus to actions: **navigate to another view**,
-  **toggle a Discord role**, **open a ticket**, **launch an application**, or
-  **send an ephemeral response**.
-- **Publish version** and attach the menu to a channel message. Members can
-  browse views seamlessly in Discord.
+- **Toggle role** — safely assign or remove a Discord role
+- **Open ticket** — launch a ticket category or intake modal
+- **Open application** — start an application form
+- **Show message** — navigate views or send an ephemeral response
+- **Start workflow** — trigger an automation when configured

@@ -12,28 +12,38 @@
           ]
         },
         {
-          "group": "Guides",
+          "group": "Setup & Permissions",
           "pages": [
             "en/getting-started",
             "en/platform/domain-model",
-            "en/platform/discord-integration",
+            "en/server-settings",
             "en/members-and-roles",
-            "en/server-settings"
+            "en/modules/hub-and-diagnostics",
+            "en/modules/audit-log"
           ]
         },
         {
-          "group": "Modules",
+          "group": "Staff Operations",
           "pages": [
-            "en/modules/hub-and-diagnostics",
-            "en/modules/audit-log",
-            "en/modules/messages-and-menus",
             "en/modules/applications",
-            "en/modules/staff-and-loa",
+            "en/modules/staff-and-loa"
+          ]
+        },
+        {
+          "group": "Discord Modules",
+          "pages": [
+            "en/modules/messages-and-menus",
             "en/modules/tickets",
             "en/modules/moderation-and-automod",
             "en/modules/roles-and-welcome",
             "en/modules/streamer-and-server-logs",
             "en/modules/status-and-incidents"
+          ]
+        },
+        {
+          "group": "Integrations & Automation",
+          "pages": [
+            "en/platform/discord-integration"
           ]
         },
         {

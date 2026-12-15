@@ -12,28 +12,38 @@
           ]
         },
         {
-          "group": "Руководства",
+          "group": "Настройка и права",
           "pages": [
             "ru/getting-started",
             "ru/platform/domain-model",
-            "ru/platform/discord-integration",
+            "ru/server-settings",
             "ru/members-and-roles",
-            "ru/server-settings"
+            "ru/modules/hub-and-diagnostics",
+            "ru/modules/audit-log"
           ]
         },
         {
-          "group": "Модули",
+          "group": "Работа персонала",
           "pages": [
-            "ru/modules/hub-and-diagnostics",
-            "ru/modules/audit-log",
-            "ru/modules/messages-and-menus",
             "ru/modules/applications",
-            "ru/modules/staff-and-loa",
+            "ru/modules/staff-and-loa"
+          ]
+        },
+        {
+          "group": "Модули Discord",
+          "pages": [
+            "ru/modules/messages-and-menus",
             "ru/modules/tickets",
             "ru/modules/moderation-and-automod",
             "ru/modules/roles-and-welcome",
             "ru/modules/streamer-and-server-logs",
             "ru/modules/status-and-incidents"
+          ]
+        },
+        {
+          "group": "Интеграции и автоматизация",
+          "pages": [
+            "ru/platform/discord-integration"
           ]
         },
         {

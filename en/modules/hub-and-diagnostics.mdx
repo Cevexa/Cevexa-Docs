@@ -3,52 +3,65 @@ title: "Modules hub and diagnostics"
 description: "Browse, enable, configure, and troubleshoot Cevexa modules and Discord permissions."
 ---
 
-Every Cevexa Server or Department manages its features from a unified
-**Modules** page (`Platform` → `Discord` → `Modules`). Each module has its own
-toggle, configuration, permission overrides, and live readiness diagnostics.
+## What is the Modules Hub?
+
+The **Modules** hub (`Platform` → `Discord` → `Modules`) is the central directory
+for all features inside a Server or Department. From one place you can toggle
+modules on or off, inspect live readiness, and manage fine-grained access.
+
+All workspace **Members** can view modules where they hold **View only** or
+**Manage** access. Only **Owners**, **Administrators**, or members granted
+**Manage** permission can modify settings or toggle a module, while module
+permission rules themselves are managed by **Owners** and **Administrators**.
+See [Members and roles](/en/members-and-roles) and
+[Connect Discord](/en/platform/discord-integration).
 
 ## Enabling and configuring a module
 
-1. Open your Server or Department and go to **Modules**.
-2. Browse modules by status or search by name.
-3. Open a module to view its **Overview**, **Configuration**, **Permissions**,
-   and **Diagnostics** tabs.
-4. Toggle a module on or off and edit settings. Unsaved edits appear in the
-   bottom bar with **Discard** and **Save changes**.
+<Steps>
+  <Step title="Open Modules">
+    Select your Server or Department and open **Modules** in the sidebar.
+  </Step>
+  <Step title="Open a module">
+    Filter by category or search by name, then open the module to access its
+    **Overview**, **Configuration**, **Permissions**, and **Diagnostics**
+    sections.
+  </Step>
+  <Step title="Save with version protection">
+    Toggle the module or adjust its settings. Any unsaved changes appear in the
+    bottom bar with **Discard** and **Save changes**.
+  </Step>
+</Steps>
 
 ## Module health states
-
-Each module reports its real operational state:
 
 | State | Meaning |
 |---|---|
 | **Disabled** | Turned off for this workspace. |
-| **Ready** | Connected and all required Discord permissions and intents are satisfied. |
-| **Needs Discord** | No Discord guild is linked to this workspace yet. |
-| **Bot removed** | The Cevexa bot is not currently in the connected guild. |
-| **Missing permissions** | One or more required Discord permissions are missing or a configured role sits above the bot's highest role. |
-| **Missing intents** | A Discord Gateway intent required for optional detection (such as external stream presence) is unavailable. |
-| **Configuration invalid** | One or more module fields need attention before saving or running. |
+| **Healthy** | Connected and all required Discord permissions and intents are satisfied. |
+| **Needs Discord** | No Discord server is linked to this workspace yet. |
+| **Bot missing** | The Cevexa bot is not installed in the connected Discord server. |
+| **Missing permissions** | Required Discord permissions are missing or a configured role sits above the bot's highest role. |
+| **Missing intents** | One or more optional Discord Gateway intents are inactive. |
+| **Config invalid** | One or more configuration fields require fixing before saving or running. |
+| **Degraded / Failed / Unavailable** | Temporary execution or upstream issue — check Diagnostics or the Audit log. |
 
 ## Permissions & intent diagnostics
 
 Open **Integrations** → **Permissions & intent diagnostics** (or the
-**Diagnostics** tab inside any module) to check:
+**Diagnostics** view inside a module) to verify readiness:
 
-- **Sync roles & channels:** Refreshes the cached list of Discord channels,
-  roles, and bot permissions.
-- **Role hierarchy checks:** Roles positioned above the Cevexa bot in Discord
-  Server Settings are flagged **Above bot**; integration-controlled roles are
-  flagged **Managed**. Cevexa refuses to assign or remove those roles until
-  the bot's role is moved higher in Discord.
-- **Re-authorize permissions:** Generates a Discord link requesting only the
-  permissions needed by your enabled modules so you can fix missing
-  permissions in one click without disconnecting your guild.
+- **Sync roles & channels:** Refreshes cached Discord channels, roles, and bot
+  permissions.
+- **Role hierarchy:** Roles positioned above the bot are marked **Above bot**;
+  external integration roles are marked **Managed**. Move the Cevexa role
+  higher in Discord Server Settings so Cevexa can assign or remove them.
+- **Re-authorize permissions:** Opens a Discord authorization link requesting
+  any missing permissions for your enabled modules without disconnecting your
+  guild.
 
-## Per-module access overrides
+## Per-module permission overrides
 
-Workspace **Owners** and **Administrators** can open **Permissions** on any
-module to set **none**, **view**, or **manage** access for specific workspace
-members or for Discord roles. Members with **view** access can inspect a
-module's settings without changing them; members with **manage** access can
-edit and publish changes.
+Click **Permissions** on any module to add overrides for a **Workspace role**
+or **Workspace member** with **No access**, **View only**, or **Manage**
+access.

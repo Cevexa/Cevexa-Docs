@@ -3,37 +3,46 @@ title: "Audit log"
 description: "Track workspace changes, filter events by module or actor, and export Cevexa audit history."
 ---
 
-The **Audit log** records administrative and module actions inside your Cevexa
-Server or Department — such as member role changes, invitations, integration
-connections, module updates, and permission changes.
+## What is the Audit Log?
+
+The **Audit log** records administrative and module activity across your Cevexa
+Server or Department — member role updates, invitations, Discord integrations,
+module configuration edits, and permission changes.
+
+Users with **View only** or **Manage** access on the Audit log module (including
+**Owners** and **Administrators**) can browse and filter entries. Users with
+**Manage** access can export audit logs. See
+[Modules hub & diagnostics](/en/modules/hub-and-diagnostics).
 
 ## Audit log vs. Discord Server logs
 
-Cevexa separates workspace governance from Discord channel event feeds:
+<Tabs>
+  <Tab title="Audit log">
+    Lives in the main workspace sidebar. Tracks administrative actions inside
+    Cevexa (dashboard and bot commands) with outcomes, actors, and exportable
+    history.
+  </Tab>
+  <Tab title="Server logs">
+    Lives under **Platform** → **Discord** → **Server logs**. Routes live
+    Discord guild events (deleted messages, member joins, role edits) to Discord
+    channels. See [Streamer roles and server logs](/en/modules/streamer-and-server-logs).
+  </Tab>
+</Tabs>
 
-- **Audit log** (`Audit log` in the main Server menu): Records actions
-  performed inside Cevexa across the dashboard and bot. Viewable and
-  exportable inside the dashboard.
-- **Server logs** (`Platform` → `Discord` → `Server logs`): Sends Discord
-  guild events (messages deleted/edited, member joins/leaves, role and
-  channel changes) to channels in your Discord guild. See
-  [Streamer roles and server logs](/en/modules/streamer-and-server-logs).
+## Filtering and inspecting entries
 
-## Filtering and searching
+Filter the Audit log table by:
 
-Open **Audit log** in your workspace sidebar. You can filter entries by:
+- **Search text** across action summaries and targets
+- **Module** (`Workspace`, `Members`, or any platform module)
+- **Outcome:** `Success`, `Failure`, or `Denied`
+- **Source:** `Web`, `Discord`, `Worker`, or `System`
+- **Actor**, **Action**, and **Date range**
 
-- **Search text** (summary or target)
-- **Module** (for example `tickets`, `moderation`, `applications`, `audit`)
-- **Action** and **Outcome** (`success`, `failure`, `denied`)
-- **Source** (`web`, `discord`, `worker`, `system`)
-- **Actor** and **Date range**
-
-Each row displays the timestamp, actor, action, target, source, outcome badge,
-and expandable event details.
+Select any row to inspect **Actor ID**, **Target**, **Source**,
+**Correlation ID**, and **Structured metadata**.
 
 ## Exporting audit history
 
-Users with **manage** permission on the `audit` module can export the
-filtered audit log in **JSON** or **CSV** format directly from the Audit log
-page.
+Users with **Manage** access on the Audit log module can export the filtered
+log set in **JSON** or **CSV** format directly from the Audit log header.

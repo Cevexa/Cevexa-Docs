@@ -3,42 +3,54 @@ title: "Staff, ranks, and LOA"
 description: "Manage Department and Server staff rosters, RP rank hierarchies, promotions with history, Discord role sync, and Leave of Absence requests."
 ---
 
-**Staff & ranks** gives Servers and Departments a dedicated personnel roster
-separate from workspace access roles (`Owner`, `Administrator`, `Member`).
-Open **Staff & ranks** in your workspace sidebar to switch between **Roster**,
-**Ranks**, and **LOA** tabs.
+## What is Staff & Ranks?
 
-## Ranks hierarchy (`Ranks`)
+**Staff & ranks** gives Servers and Departments a dedicated personnel
+management workspace organized into three tabs: **Roster**, **Ranks & history**,
+and **Leave of absence**.
 
-Define your community or department rank ladder:
+Staff profiles and RP ranks are completely separate from Cevexa workspace roles
+(`Owner`, `Administrator`, `Member`). Users with **View only** access can
+browse the roster and history; **Owners**, **Administrators**, and members with
+**Manage** permission on Staff & ranks can edit profiles, change ranks, and
+decide LOA requests. See [Applications and recruitment](/en/modules/applications).
 
-- **Name, code, position, and color:** Order ranks from lowest to highest.
-- **Discord role link:** Optionally link a Discord role to each rank so
-  promotions and demotions automatically queue Discord role updates.
-- **Approval flag:** Mark senior ranks as requiring explicit approval.
-
-## Staff roster and rank changes (`Roster`)
+## Roster (`Roster`)
 
 Each staff profile tracks:
 
 - **Discord user**, **Display name**, **Callsign**, **Badge number**, and
   optional **Roblox user ID**
-- **Current rank** and **Status** (`active`, `loa`, `suspended`, `inactive`,
-  `terminated`)
+- **Rank** and **Status** (`Active`, `On LOA`, `Suspended`, `Inactive`)
 - **Notes** and **Hire date**
 
 Use **Promote / Demote / Transfer** to change a member's rank or status with a
-mandatory reason. Every change is appended to the profile's immutable **Rank
-history** timeline and updates linked Discord roles when configured.
+reason. Every event is recorded under **Ranks & history** as **Hired**,
+**Promoted**, **Demoted**, **Transferred**, or **Status changed** and
+automatically queues Discord role sync when ranks are linked to Discord roles.
 
-## Leave of Absence (`LOA`)
+## Ranks & history (`Ranks & history`)
 
-Staff members and administrators can manage time-off requests in the **LOA**
-tab:
+Define your Department's or Server's rank ladder:
 
-1. Submit an LOA request with **Start date**, **End date**, and **Reason**.
-2. Reviewers **Approve**, **Deny**, or **Cancel** requests with an optional
-   review note.
-3. Approved LOA windows track `active` and `completed` status on the staff
-   roster and can sync an optional Discord LOA role configured in module
-   settings.
+- Set each rank's **Name**, **Code**, **Position**, **Color**, optional linked
+  **Discord role**, and whether promotions into that rank require approval.
+- Reorder ranks visually and inspect the full chronological rank-change history
+  across the team.
+
+## Leave of absence (`Leave of absence`)
+
+<Steps>
+  <Step title="Submit an LOA request">
+    Enter **Start date**, **End date**, and **Reason**. New requests start as
+    **Pending**.
+  </Step>
+  <Step title="Review and decide">
+    Authorized reviewers mark requests **Approved** or **Denied** (or staff can
+    mark them **Cancelled** / **Ended early**).
+  </Step>
+  <Step title="Automatic status & Discord role sync">
+    During an **Approved** LOA window, the profile updates to **On LOA** and
+    optionally syncs the configured Discord LOA role.
+  </Step>
+</Steps>

@@ -3,77 +3,81 @@ title: "FAQ"
 description: "Common questions about Cevexa Servers, Departments, Discord permissions, and modules."
 ---
 
-## What is the difference between a Discord guild and a Cevexa Server?
+## What is the FAQ?
 
-A Discord guild lives in Discord. A Cevexa Server is your community's object
-in Cevexa — it can be *connected* to one Discord guild, but it also has its
-own members, roles, modules, and settings. Deleting one never deletes the other.
+Quick answers to the most common questions about how Cevexa Servers,
+Departments, Discord connections, permissions, and modules work.
 
-## How many Discord guilds can I connect?
+<AccordionGroup>
+  <Accordion title="What is the difference between a Discord guild and a Cevexa Server?">
+    A Discord guild lives in Discord. A Cevexa Server is your community's
+    workspace in Cevexa — it can be connected to one Discord guild, and it also
+    holds its own members, roles, modules, and settings. Deleting one never
+    deletes the other.
+  </Accordion>
 
-One guild per Server or Department — and each guild can only be connected to
-one Cevexa object at a time. If your guild is already linked somewhere else,
-disconnect it there first: objects with Discord connected are marked in the
-Servers list — open the object, choose **Discord** under **Platform**, then
-**Integrations** → **Disconnect**.
+  <Accordion title="How many Discord guilds can I connect?">
+    One guild per Server or Department — and each guild can only be connected to
+    one Cevexa object at a time. If your guild is already linked somewhere else,
+    open that object, go to **Platform** → **Discord** → **Integrations**, and
+    click **Disconnect** first.
+  </Accordion>
 
-## I was invited to a guild but can't see it in the picker. Why?
+  <Accordion title="I was invited to a guild but can't see it in the picker. Why?">
+    The guild picker only displays guilds you can manage — where you are the
+    owner or hold **Administrator** or **Manage Server**. Sign in again if you
+    joined the guild or received permissions after your last sign-in.
+  </Accordion>
 
-The guild picker only shows guilds you can *manage* — where you are the
-owner, or have Administrator or Manage Server permission. Also make sure
-you've signed in after joining the guild: your guild list updates on every
-sign-in.
+  <Accordion title="Does the Cevexa bot need permissions in my guild?">
+    Yes. The bot invite requests Cevexa's base Discord permission set
+    (`1391837965462`) so community modules work out of the box:
 
-## Does the Cevexa bot need permissions in my guild?
+    - **Messaging & channels:** View Channels, Send Messages, Send Messages in
+      Threads, Manage Messages, Embed Links, Attach Files, Read Message History,
+      Manage Channels, Manage Threads
+    - **Roles & logs:** Manage Roles, View Audit Log
+    - **Moderation:** Kick Members, Ban Members, Moderate Members (Timeout)
 
-Yes. When you invite the Cevexa bot, the invite link requests a base set of
-Discord permissions (`1391837965462`) so core community modules work out of
-the box:
+    If a module needs extra permissions (such as **Manage Webhooks** for Server
+    logs) or if any permission was unchecked, open **Integrations** →
+    **Permissions & intent diagnostics** and click **Re-authorize permissions**
+    without disconnecting your guild.
+  </Accordion>
 
-- **Messaging & channels:** View Channels, Send Messages, Send Messages in
-  Threads, Manage Messages, Embed Links, Attach Files, Read Message History,
-  Manage Channels, Manage Threads
-- **Roles & logs:** Manage Roles, View Audit Log
-- **Moderation:** Kick Members, Ban Members, Moderate Members (Timeout)
+  <Accordion title="What happens if the bot is kicked from my guild?">
+    Your connection stays intact and shows **Bot removed** on the Integrations
+    page. Click **Add Cevexa again** to restore it — all members, module
+    configs, and data remain untouched.
+  </Accordion>
 
-If a specific module needs additional permissions (for example, **Manage
-Webhooks** for Server logs) or if a permission was unchecked during setup,
-open **Integrations** → **Permissions & intent diagnostics** in your workspace
-to see exactly which checks are missing and use **Re-authorize permissions** to
-grant them without disconnecting your guild.
+  <Accordion title="What's the difference between Standard and Plus?">
+    Cevexa provides two bot variants — Standard and Plus. If both bots are in
+    your guild, removing one does not break the connection as long as the other
+    remains installed.
+  </Accordion>
 
-## What happens if the bot is kicked from my guild?
+  <Accordion title="Can I invite teammates and manage roles in Cevexa?">
+    Yes. Open **Members** in your Server or Department to create invitation
+    links (as **Member** or **Administrator**), change roles, remove members, or
+    transfer ownership. You can also grant **No access**, **View only**, or
+    **Manage** overrides per module under **Modules** → **Permissions**. See
+    [Members and roles](/en/members-and-roles).
+  </Accordion>
 
-Your connection is kept and shows as **Bot removed**. Re-add the bot with
-**Add Cevexa again** on the Integrations page and it becomes active again —
-your members, module settings, and data are untouched.
+  <Accordion title="Can a Department have its own Departments?">
+    No — Departments cannot nest. A Department can only be linked under a
+    regular Server (or remain independent).
+  </Accordion>
 
-## What's the difference between Standard and Plus?
+  <Accordion title="If I delete a Server, do its Departments get deleted too?">
+    No — they are detached first and become independent Departments. Deleting a
+    Server only removes the Server itself, its members, and its integrations.
+  </Accordion>
 
-Cevexa has two bot variants — Standard and Plus. If both bots are in your
-guild, removing one does not break the connection as long as the other is
-still installed.
-
-## Can I invite teammates and manage roles in Cevexa?
-
-Yes. Open **Members** in your Server or Department to create invitation links
-(as **Member** or **Administrator**), change member roles, remove members, or
-transfer ownership. You can also grant fine-grained **none**, **view**, or
-**manage** access per module in **Modules** → **Permissions**. See
-[Members and roles](/en/members-and-roles).
-
-## Can a Department have its own Departments?
-
-No — Departments can't nest. A Department can only be linked under a regular
-Server (or exist independently).
-
-## If I delete a Server, do its Departments get deleted too?
-
-No — they are detached and become independent. Deleting a Server only
-removes the Server itself, its members and its integrations.
-
-## Is ER:LC supported?
-
-Not yet. The dashboard shows the ER:LC integration as not available yet — it
-is planned, and your ER:LC connections and patrol tools will appear there when
-it ships.
+  <Accordion title="Is ER:LC supported?">
+    Not yet. The dashboard currently shows the ER:LC integration as **Not
+    available yet** — it is planned, and your ER:LC connections and patrol tools
+    will appear there once shipped.
+  </Accordion>
+</AccordionGroup>

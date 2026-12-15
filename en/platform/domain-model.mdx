@@ -1,83 +1,62 @@
 ---
 title: "Servers and Departments"
-description: "How Cevexa organizes communities: Servers, Departments, parents, ownership and roles."
+description: "How Cevexa organizes communities into Servers and Departments, parent links, ownership, and connected platforms."
 ---
 
-Cevexa organizes everything into **Servers** and **Departments**. Both are
-full, independent Cevexa objects — the difference is only how they relate to
-each other.
+## What are Servers and Departments?
+
+Cevexa organizes every community into **Servers** and **Departments**. Both are
+full, independent Cevexa workspaces with their own name, icon, owner, members,
+modules, settings, and connected Discord guild.
+
+Any authenticated user can create a Server or Department from the **Servers**
+dashboard. See [Getting started](/en/getting-started) or
+[Members and roles](/en/members-and-roles).
 
 ## Server
 
-A **Server** is the main Cevexa object — think of it as your community. It
-has its own name, description, icon, owner, members, settings and connected
-platforms (like a Discord guild).
+A **Server** is your primary top-level community workspace. It can contain
+multiple attached Departments and manage its own Discord integration.
 
-A Discord guild is **not** automatically a Cevexa Server. A guild is an
-external thing you *connect* to a Server — the same way you might connect
-other platforms later.
+<Note>
+  A Discord guild is not automatically a Cevexa Server. A Discord guild is an
+  external community that you connect to a Server or Department via
+  **Integrations**.
+</Note>
 
 ## Department
 
-A **Department** is the same kind of object as a Server — it has everything a
-Server has: its own name, icon, owner, members, settings and its own Discord
-connection. Departments are for parts of your community that should be
-managed separately (a sub-team, a division, a district).
+A **Department** is an independent workspace designed for a division, sub-team,
+or unit (for example, Law Enforcement, Dispatch, or Moderation Staff):
 
-A Department:
+- Works on its own even without a parent Server.
+- Can attach to **one** regular Server as its parent.
+- Cannot own nested Departments — there is only one parent level.
+- Can be moved to another parent or detached at any time without losing
+  members, settings, or its Discord connection.
 
-- works fine on its own, with no parent;
-- can be linked under **one** Server (its *parent*);
-- cannot have Departments of its own — Departments don't nest;
-- can be moved to a different parent or detached at any time — it keeps all
-  its members and connections.
+## How parent links work
 
-When you detach a Department it simply becomes independent — nothing is
-deleted.
+Linking a Department under a parent Server is purely organizational:
 
-## What parents do (and don't do)
+- Members of the parent Server can see the Department card in the parent's
+  **Departments** list along with their role in it (if any).
+- Parent membership **never** grants automatic access inside a Department.
+- The parent Server's owner does **not** automatically own its Departments.
+- Deleting a parent Server detaches its Departments first — they remain intact
+  as independent Departments.
 
-Linking a Department to a parent Server is only an organizational link:
+## Ownership and type conversion
 
-- Members of the parent can *see* the Department in the parent's Departments
-  list.
-- Members of the parent do **not** get any access inside the Department —
-  Department membership is still managed separately.
-- The parent's owner does **not** own the Department.
-- Moving a Department to a new parent never moves its members or owner.
-- Deleting a Server never deletes its Departments — they are detached first
-  and stay usable.
-
-## Ownership and roles
-
-Every Server and Department has exactly one **owner** — the person who
-created it. Everyone else is a member with a role:
-
-| Role | What they can do |
-|---|---|
-| **Owner** | Everything: edit settings, manage integrations and Departments, convert the type, delete the object |
-| **Administrator** | Edit settings, manage integrations, create/attach/detach Departments |
-| **Member** | View the object, its members and its integrations |
-
-Roles never carry over: being the owner of a parent Server gives you no
-extra rights in its Departments, and installing the Cevexa bot in your guild
-never makes you the owner of anything. See
-[Members and roles](/en/members-and-roles).
-
-## Server or Department?
-
-- **Server → Department:** the owner can convert a Server into a Department.
-  If it still has Departments of its own, detach or move them first — the
-  conversion is blocked until then.
-- **Department → Server:** the owner can convert a Department into a
-  top-level Server; its parent link is removed.
-
-Conversion keeps everything — the object's identity, members and connected
-platforms stay the same. You'll find it in the object's settings.
+Every Server and Department has one **Owner** (with **Administrator** and
+**Member** roles alongside it). Owners can convert a Server into a Department
+(once its own Departments are detached) or convert a Department into a top-level
+Server from [Server settings](/en/server-settings) — preserving the workspace ID,
+members, settings, and integrations.
 
 ## Connected platforms
 
-A Server or Department can be connected to platform resources. Today Cevexa
-supports **Discord** — one Discord guild per Server or Department, and each
-guild can only be connected to one Cevexa object at a time. ER:LC support is
-planned; the dashboard already shows it as "not available yet".
+Each Server or Department supports one connected **Discord** guild at a time
+(and each Discord guild can only be linked to one Cevexa object). See
+[Connect Discord](/en/platform/discord-integration). ER:LC integration is
+currently **Not available yet** in the dashboard.

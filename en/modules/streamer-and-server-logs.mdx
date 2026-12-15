@@ -3,39 +3,58 @@ title: "Streamer roles and server logs"
 description: "Assign a live role when members stream and route Discord guild events to dedicated log channels."
 ---
 
-Use **Streamer roles** and **Server logs** (`Platform` → `Discord`) to
-highlight active community streamers and keep transparent Discord event logs.
+## What are Streamer Roles and Server Logs?
+
+**Streamer roles** and **Server logs** (`Platform` → `Discord`) automatically
+highlight members who are live streaming and route Discord server events into
+dedicated Discord log channels.
+
+**Owners**, **Administrators**, and members with **Manage** permission on the
+module can configure rules and channel routing. See
+[Audit log](/en/modules/audit-log) and
+[Modules hub & diagnostics](/en/modules/hub-and-diagnostics).
 
 ## Streamer roles (`Streamer roles`)
 
-Automatically grant a **Live** Discord role (and optional channel announcement)
-while a member is streaming:
+Grant a **Live** role (and optional announcement) while a member streams:
 
-- **Detection modes:**
-  - **Voice Go Live:** Detects when a member starts screen sharing or
-    streaming inside a Discord voice channel. Works with standard Discord
-    permissions and intents.
-  - **External stream presence (Twitch / YouTube):** Detects rich streaming
-    status on Discord profiles. Requires Discord's Presence intent to be
-    active — **Diagnostics** warns honestly if external presence detection is
-    unavailable while Voice Go Live continues working.
-  - **Both:** Combines Voice Go Live and external presence detection.
-- **Settings:** Choose the live role, whether to remove it when the stream
-  ends, an optional announcement channel with cooldown (default 60 minutes),
-  and allowed or ignored voice channels and roles.
+<Tabs>
+  <Tab title="Discord Voice Go Live only">
+    Detects when a member shares their screen or streams in a Discord voice
+    channel. Works with standard Discord permissions and intents.
+  </Tab>
+  <Tab title="Twitch / YouTube presence only">
+    Detects external streaming status on Discord profiles. Requires Discord's
+    Presence intent — **Diagnostics** flags if unavailable while Voice Go Live
+    continues working.
+  </Tab>
+  <Tab title="Voice Go Live + streaming presence">
+    Combines Discord voice streaming and external streaming presence.
+  </Tab>
+</Tabs>
+
+Configure the live role, whether to remove it when streaming stops, an
+optional announcement channel with cooldown (default 60 minutes), and allowed
+or ignored voice channels and roles.
 
 ## Server logs (`Server logs`)
 
-Route Discord guild events directly into Discord channels (separate from the
-Cevexa workspace **Audit log**):
+Route Discord events across seven categories:
 
-- **Event categories:** Members, messages, roles, channels, voice, invites,
-  and moderation.
-- **Quick channel routing:** Assign a single channel to all event types or set
-  channels per category.
-- **Exclusions & privacy:** Ignore specific channels, roles, or users, and
-  control message-content logging. If Discord's Message Content intent is not
-  active, Diagnostics notes that message edit/delete text previews are
-  unavailable while structural event logs still work.
-- **Permissions:** Requires **Manage Webhooks** if webhook-based delivery is
-  enabled — use **Re-authorize permissions** in Diagnostics if prompted.
+- **Members:** Joins, leaves, nickname and role changes.
+- **Messages:** Edits, deletions, and bulk purges.
+- **Roles:** Role creation, edits, and permission updates.
+- **Channels:** Channel and thread creation, edits, and deletions.
+- **Voice:** Voice channel joins, moves, leaves, and streams.
+- **Invites:** Invite link creation and deletion.
+- **Discord moderation:** Bans, unbans, and native timeout events.
+
+Assign one channel for all categories or pick a channel per category, and
+exclude ignored channels, roles, or users.
+
+<Note>
+  Webhook-based Server log delivery requires **Manage Webhooks** — click
+  **Re-authorize permissions** in Diagnostics if missing. If Message Content
+  intent is inactive, message edit/delete text previews are omitted while
+  structural logs still deliver.
+</Note>

@@ -1,48 +1,71 @@
 ---
 title: "Getting started"
-description: "Sign in with Discord and create your first Cevexa Server in a few minutes."
+description: "Sign in with Discord, create your first Cevexa Server or Department, and open your modules."
 ---
 
-Cevexa connects your Discord guilds to Servers you manage from one dashboard.
-You sign in with your Discord account — there is no separate Cevexa password.
+## What is Getting Started?
+
+This guide walks you through signing into Cevexa with your Discord account,
+creating your first workspace (**Server** or **Department**), and linking a
+Discord guild.
+
+Anyone with a Discord account can sign in at [cevexa.xyz/login](https://cevexa.xyz/login)
+and create workspaces — there is no separate Cevexa password.
+
+<Note>
+  Your Discord guild list updates every time you sign in. If you recently joined
+  a guild or received **Administrator** / **Manage Server** permissions, sign in
+  again so the dashboard sees it.
+</Note>
 
 ## Sign in with Discord
 
-1. Open [cevexa.xyz/login](https://cevexa.xyz/login) and choose **Log in with Discord**.
-2. Authorize Cevexa on the Discord page. Cevexa reads your profile and the
-   list of guilds you are in — this is how the dashboard knows which guilds
-   you can connect.
-3. You land on your **dashboard**.
-
-Your guild list is refreshed every time you sign in. If you joined a new
-guild or got new permissions, sign in again so the dashboard sees it. When
-you start connecting a guild, Cevexa may also ask you to sign in again if
-your last sign-in is older than 24 hours — this is normal and only takes a
-moment.
+<Steps>
+  <Step title="Open the login page">
+    Visit [cevexa.xyz/login](https://cevexa.xyz/login) and click **Log in with Discord**.
+  </Step>
+  <Step title="Authorize Discord">
+    Approve Discord OAuth so Cevexa can read your profile and the list of guilds
+    you belong to.
+  </Step>
+  <Step title="Land on your dashboard">
+    You are taken straight to the **Servers** dashboard, where you can open an
+    existing workspace, accept an invitation, or create a new one.
+  </Step>
+</Steps>
 
 ## Create your first Server
 
-On the dashboard, press **Create**. You have three options:
+Click **Create** on the dashboard and choose one of three options:
 
-| Option | What you get |
-|---|---|
-| **Start with Discord** | Pick one of your Discord guilds. A new Server is created and linked to that guild in one step. |
-| **Create Server** | A top-level Cevexa community, not linked to Discord. You can connect Discord later. |
-| **Create Department** | An independent Cevexa object, optionally linked under a Server you administer. See [Servers and Departments](/en/platform/domain-model). |
+<Tabs>
+  <Tab title="Start with Discord">
+    Pick one of your managed Discord guilds. Cevexa creates a new Server and
+    links that guild in one step. This is the fastest way to get started.
+  </Tab>
+  <Tab title="Create Server">
+    Creates a top-level Cevexa community without linking Discord yet. You can
+    connect a Discord guild later from **Integrations**.
+  </Tab>
+  <Tab title="Create Department">
+    Creates an independent Cevexa Department, optionally attached under a
+    Server you administer. See [Servers and Departments](/en/platform/domain-model).
+  </Tab>
+</Tabs>
 
-**Start with Discord** is the fastest path: choose a guild you manage, add
-the Cevexa bot when prompted, and your Server is ready. Details on the
-connection step are in [Connect Discord](/en/platform/discord-integration).
+## Next steps
 
-## What you can do next
-
-- Invite teammates and manage their roles — [Members and roles](/en/members-and-roles)
-- Enable modules and check Discord permissions — [Modules hub and diagnostics](/en/modules/hub-and-diagnostics)
-- Build message templates, interactive menus, applications, staff rosters, tickets, moderation, and logs — see the **Modules** section in the sidebar
-- Rename your Server, set an icon, attach Departments — [Server settings](/en/server-settings)
-- See which of your objects have Discord connected — the **Servers** list on
-  the dashboard marks them; the connection itself lives in the object's
-  Discord workspace (open it, choose **Discord** under **Platform**, then
-  **Integrations**)
-- Manage your account and the devices you are signed in on — open your
-  profile menu → **Profile**, then **Sessions**
+<CardGroup cols={2}>
+  <Card title="Connect Discord" icon="discord" href="/en/platform/discord-integration">
+    Add the bot, sync channels and roles, and inspect permissions.
+  </Card>
+  <Card title="Members and roles" icon="users" href="/en/members-and-roles">
+    Create invitation links, assign roles, and set module permissions.
+  </Card>
+  <Card title="Modules hub & diagnostics" icon="sliders" href="/en/modules/hub-and-diagnostics">
+    Enable Tickets, Moderation, Applications, Messages, and more.
+  </Card>
+  <Card title="Server settings" icon="gear" href="/en/server-settings">
+    Rename your Server, update its icon, attach Departments, or convert type.
+  </Card>
+</CardGroup>

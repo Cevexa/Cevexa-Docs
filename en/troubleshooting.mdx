@@ -1,80 +1,96 @@
 ---
 title: "Troubleshooting"
-description: "Fix common problems: missing guilds, stuck connections, sign-in loops and error messages."
+description: "Fix missing guilds, stuck connections, permission issues, role hierarchy blocks, and common dashboard errors."
 ---
 
-## "Log in with Discord again" keeps appearing
+## What is Troubleshooting?
 
-Your guild list is refreshed each time you sign in and stays valid for 24
-hours. When it expires — or right before connecting a guild — Cevexa asks
-you to sign in again. This is normal: press the button, re-authorize with
-Discord, and continue where you left off.
+Step-by-step fixes for the most common Discord connection, permission,
+session, and workspace errors in Cevexa. If an issue persists, check
+[status.cevexa.xyz](https://status.cevexa.xyz) or ask in the
+[support Discord](https://cevexa.xyz/discord).
 
-## My guild doesn't appear in the picker
+## Sign-in & Discord guild picker
 
-Check, in order:
+<AccordionGroup>
+  <Accordion title='"Log in with Discord again" keeps appearing'>
+    Your Discord guild snapshot refreshes on sign-in and remains valid for 24
+    hours. When it expires — or right before linking a guild — Cevexa asks you
+    to re-authenticate with Discord so permissions are verified fresh.
+  </Accordion>
 
-1. You can manage the guild in Discord — owner, Administrator or Manage
-   Server. Guilds you cannot manage are hidden (the picker tells you how
-   many were hidden).
-2. You signed in **after** joining the guild or getting the permission —
-   sign in again to refresh the list.
-3. The guild isn't already connected to a Cevexa object — connected guilds
-   are marked and can't be picked. Disconnect it there first.
+  <Accordion title="My guild doesn't appear in the picker">
+    Check in order:
+    1. You can manage the guild in Discord (Guild Owner, **Administrator**, or
+       **Manage Server**). Guilds without manage rights are hidden.
+    2. You signed in **after** joining the guild or receiving permissions —
+       sign in again to refresh your list.
+    3. The guild is not already connected to another Cevexa Server or
+       Department — disconnect it there first.
+  </Accordion>
 
-## "This guild is already connected"
+  <Accordion title='"This guild is already connected"'>
+    Each Discord guild can only be linked to one Cevexa workspace at a time.
+    Open the currently linked object (**Servers** marks connected objects), go
+    to **Platform** → **Discord** → **Integrations**, click **Disconnect**,
+    then connect the guild to the new workspace.
+  </Accordion>
 
-A Discord guild can only be linked to one Cevexa Server or Department at a
-time. Objects with Discord connected are marked in your Servers list —
-open the object, choose **Discord** under **Platform**, then
-**Integrations**, disconnect it there, and connect it where you want it.
+  <Accordion title='"You can’t manage this Discord guild"'>
+    Cevexa only allows linking guilds where your Discord account is Owner or
+    holds **Administrator** / **Manage Server**. Sign in again if those rights
+    were granted recently.
+  </Accordion>
+</AccordionGroup>
 
-## The bot install step is stuck on "Waiting for the bot to join…"
+## Bot installation & permissions
 
-- Make sure you completed the Discord authorization in the popup.
-- Check the bot actually landed in the guild (it should appear in the
-  member list).
-- Wait a few seconds — detection can take a moment.
-- If it still doesn't move, cancel and start again; or resume it from
-  **Pending connections** on the main dashboard page.
+<AccordionGroup>
+  <Accordion title='Bot install is stuck on "Waiting for the bot to join…"'>
+    - Confirm you finished the Discord OAuth authorization popup.
+    - Check that the Cevexa bot appears in your Discord guild's member list.
+    - Wait a few seconds for detection, or cancel and resume from **Pending
+      connections** on the main **Servers** page.
+  </Accordion>
 
-## "The connection expired"
+  <Accordion title='"The connection expired"'>
+    Unfinished connections expire after **15 minutes**. Start again, or if the
+    bot is already in your guild, resume from **Pending connections** to
+    complete immediately.
+  </Accordion>
 
-An unfinished connection lasts 15 minutes. Start it again — or, if the bot
-is now installed, resume it from **Pending connections** on the main
-dashboard page and it will complete immediately.
+  <Accordion title="Module shows Missing permissions or Above bot">
+    Open **Integrations** → **Permissions & intent diagnostics** and click
+    **Sync roles & channels**. If Discord permissions are missing, click
+    **Re-authorize permissions**. If a target role is flagged **Above bot**,
+    move the Cevexa bot role above that role inside Discord Server Settings.
+  </Accordion>
 
-## "You can't manage this Discord guild"
+  <Accordion title="Module shows Missing intents">
+    Optional features such as external Twitch/YouTube stream presence or
+    deleted message text previews depend on Discord Gateway intents. Dependent
+    non-privileged features (such as Voice Go Live or structural Server logs)
+    continue working normally.
+  </Accordion>
+</AccordionGroup>
 
-Cevexa only lets you connect guilds where you are the owner or have
-Administrator / Manage Server. If you believe you do, sign in again — your
-permissions may be newer than your last sign-in.
+## Workspace & general errors
 
-## "This Server still has Departments"
+<AccordionGroup>
+  <Accordion title='"This Server still has Departments"'>
+    Detach or move attached Departments under **Departments** before converting
+    a Server into a Department or deleting it.
+  </Accordion>
 
-You can't convert or delete a Server while it has Departments attached.
-Open **Departments**, detach or move them first, then retry. (For deletes,
-you can also choose the option that detaches them automatically.)
+  <Accordion title='"Not found or no access"'>
+    You are not a member of that Server or Department (or lack module access).
+    Ask an Administrator or Owner of that workspace for an invitation or module
+    permission override.
+  </Accordion>
 
-## "Not found or no access"
-
-You are not a member of that object — objects you can't access don't show
-up at all. Ask the owner or an administrator of that Server or Department
-for access.
-
-## "This action isn't allowed from here"
-
-The action was started from an unexpected place. Use the dashboard directly
-at [cevexa.xyz](https://cevexa.xyz) and try again — don't start actions from
-third-party pages or copied links.
-
-## "The service is temporarily unavailable"
-
-Something on Cevexa's side is having a moment. Wait a minute and retry; if
-it persists, check [status.cevexa.xyz](https://status.cevexa.xyz) or ask in
-the [support Discord](https://cevexa.xyz/discord).
-
-## "Couldn't load this page" / network errors
-
-Check your connection and retry. If only one page fails while others work,
-note what you clicked and report it in the support Discord.
+  <Accordion title='"This action isn’t allowed from here" / "The service is temporarily unavailable"'>
+    Use the dashboard directly at [cevexa.xyz](https://cevexa.xyz) rather than
+    third-party embeds. If temporary errors continue, check
+    [status.cevexa.xyz](https://status.cevexa.xyz) or contact support.
+  </Accordion>
+</AccordionGroup>

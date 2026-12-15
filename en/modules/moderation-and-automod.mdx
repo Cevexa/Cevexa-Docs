@@ -3,41 +3,51 @@ title: "Moderation and AutoMod"
 description: "Issue and track moderation cases, review appeals, run /mod commands, and configure automated AutoMod protection."
 ---
 
-**Moderation** (`Platform` → `Discord` → `Moderation`) combines structured
-case tracking, user appeals, Discord slash commands, and automated AutoMod
-rules.
+## What is Moderation & AutoMod?
 
-## Cases and `/mod` commands
+**Moderation** (`Platform` → `Discord` → `Moderation`) brings case tracking,
+punishment appeals, Discord moderation commands, and automated AutoMod rules
+into four tabs: **Cases**, **Appeals**, **AutoMod**, and **Settings**.
 
-Moderators can issue actions from the dashboard or in Discord using `/mod`:
+Members with **View only** access can inspect cases and moderator activity.
+**Owners**, **Administrators**, and members with **Manage** permission on
+Moderation can issue or revoke cases, decide appeals, and configure AutoMod.
+In Discord, `/mod` commands verify both Discord permissions and Cevexa module
+permissions. See [Audit log](/en/modules/audit-log).
 
-- `/mod warn` — record a formal warning
-- `/mod timeout` — apply a timed mute (e.g. `10m`, `1h`, `1d`)
-- `/mod kick` — remove a member from the guild
-- `/mod ban` / `/mod unban` — ban or unban a user
-- `/mod case` / `/mod history` — inspect a specific case number or a member's
-  previous punishments
+## Cases & `/mod` commands (`Cases`)
 
-Every action creates a sequentially numbered case (`#1`, `#2`, …) with
-moderator, target, reason, evidence, status (`active`, `revoked`, `expired`,
-`appealed`), and optional DM notice. Both Discord permissions and Cevexa
-module permissions are checked before executing any command.
+Issue **Warn**, **Timeout**, **Kick**, **Ban**, or **Unban** actions from the
+dashboard or Discord:
 
-## Bulk actions and appeals
+- `/mod warn`, `/mod timeout`, `/mod kick`, `/mod ban`, `/mod unban`
+- `/mod case` — inspect a numbered case
+- `/mod history` — inspect a member's punishment history
 
-- **Bulk moderation:** Select multiple cases for bulk updates with an explicit
-  confirmation step.
-- **Appeals:** Review user-submitted punishment appeals in the **Appeals**
-  tab and **Approve** or **Deny** them with a decision note.
+Each case is sequentially numbered (`#1`, `#2`, …) with status **Active**,
+**Revoked**, or **Expired**, plus **Total cases**, **Active cases**,
+**Pending appeals**, and **Moderator activity** metrics. Bulk case updates
+require an explicit confirmation step above your configured threshold.
 
-## AutoMod rules
+## Appeals (`Appeals`)
 
-Configure automated filters in the **AutoMod** tab:
+When **Allow member appeals** is enabled, members can contest active cases.
+Reviewers inspect each appeal and click **Approve** or **Deny** with a
+**Reviewer note**.
 
-- **Spam & flood** message rate thresholds
+## AutoMod (`AutoMod`)
+
+Configure automated rule triggers, escalation thresholds, and channel/role
+exemptions:
+
+- **Spam & flood** message rate limits
 - **Repeated mentions** caps
-- **Blocked links and Discord invites** with domain/invite allowlists
-- **Custom word filters**
-- **Escalation ladder:** Strike points accumulate across rules and trigger
-  configured steps (`warn` → `timeout` → `kick` → `review_flag`)
-- **Exemptions:** Exclude trusted Discord roles or channels
+- **Blocked links and Discord invites** with allowlists
+- **Word filters**
+- **Escalation ladder:** Strike points accumulate across rules and step
+  through Warning, Timeout, Kick, or Moderator review flag
+
+## Settings (`Settings`)
+
+Configure your **Mod-log Discord channel**, **Bulk action confirmation
+threshold**, **DM target member on action**, and **Allow member appeals**.

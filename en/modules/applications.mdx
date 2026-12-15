@@ -3,47 +3,64 @@ title: "Applications and recruitment"
 description: "Create application forms, accept submissions in Discord or the web dashboard, review candidates, and automate onboarding."
 ---
 
-**Applications** lets your Server or Department run structured recruitment
-and intake workflows across both Discord and the Cevexa dashboard.
+## What is Applications?
 
-## Building an application form
+**Applications** gives your Server or Department a complete recruitment
+pipeline with two workspace tabs: **Forms** and **Submissions inbox**.
 
-Open **Applications** in your workspace sidebar and create a form:
+**Owners**, **Administrators**, and members with **Manage** permission on
+Applications can build forms, publish versions, and decide submissions. Members
+with **View only** access can read forms and review queues without deciding.
+See [Staff, ranks, and LOA](/en/modules/staff-and-loa).
 
-1. **Form details:** Set the form name, slug, description, and status
-   (`draft`, `open`, `closed`, or `archived`).
-2. **Questions:** Add ordered fields (`short_text`, `paragraph`, `select`,
-   `multiselect`, `number`, `checkbox`, or `date`) with required flags and
-   validation rules.
-3. **Eligibility & cooldowns:** Restrict who can apply by Discord roles, block
-   specific roles, set a cooldown between submissions, and limit active
-   submissions per applicant.
-4. **Automated actions:** Configure Discord roles to add or remove on approval,
-   an optional review notification channel, optional DM notifications, and
-   automatic onboarding into the workspace **Staff & ranks** roster.
-5. **Publish:** Publish an immutable form version so active submissions
-   always reflect the exact questions the applicant answered.
+## Building an application form (`Forms`)
 
-## How applicants submit
+<Steps>
+  <Step title="Create a draft form">
+    Click **New form**, enter a **Form name**, **URL slug**, and
+    **Description**. Forms start in **Draft** and move to **Published** or
+    **Archived**.
+  </Step>
+  <Step title="Add questions">
+    Build ordered questions using **Short text**, **Paragraph**, **Single
+    select**, **Multi-select**, **Number**, and **Checkbox / Yes-No**, with
+    required toggles and validation rules.
+  </Step>
+  <Step title="Configure eligibility & approval actions">
+    Set allowed or blocked Discord roles, submission cooldowns, max active
+    submissions, review notification channel, Discord roles to add or remove on
+    approval, DM notifications, and optional automatic creation of a **Staff &
+    ranks** roster profile.
+  </Step>
+  <Step title="Publish an immutable version">
+    Publish the form so every submitted application stays bound to the exact
+    question version the candidate answered.
+  </Step>
+</Steps>
 
-- **In Discord (`/apply form` or an application panel button):** If the form
-  contains up to 5 short-text or paragraph questions, Cevexa opens an instant
-  Discord modal. For longer forms or richer field types (selects, checkboxes,
-  dates), Cevexa gives the applicant a private link to complete the form in
-  the web dashboard (`/dashboard/<server>/apply/<form>`).
-- **In the web dashboard:** Authenticated applicants can fill out and submit
-  open forms directly in Cevexa.
+## How candidates apply
 
-## Reviewing and deciding submissions
+<Tabs>
+  <Tab title="Discord">
+    Members can run `/apply form` or click an application button. Forms with up
+    to 5 **Short text** or **Paragraph** questions open a native Discord modal;
+    longer forms or select/number/checkbox forms provide a direct private link
+    to the web apply page.
+  </Tab>
+  <Tab title="Web">
+    Signed-in applicants can fill out and submit any **Published** form directly
+    in the dashboard via **Open apply page** or a shared apply link.
+  </Tab>
+</Tabs>
 
-Open the **Submissions** inbox in **Applications** to filter by form, status
-(`submitted`, `in_review`, `changes_requested`, `approved`, `rejected`,
-`withdrawn`, `archived`), or assigned reviewer:
+## Reviewing submissions (`Submissions inbox`)
 
-- Add **internal notes** (visible only to staff reviewers) or **applicant
-  notes**.
+Filter incoming applications by **Form**, **Source** (`Web` or `Discord`), or
+**Status** (`Submitted`, `In review`, `Changes requested`, `Approved`,
+`Rejected`, `Archived`):
+
+- Add internal reviewer notes or applicant-visible notes.
 - Assign a reviewer or request changes.
-- Click **Approve** or **Reject** with an optional decision reason. When
-  approved with actions enabled, Cevexa automatically queues Discord role
-  updates, creates/updates the member's **Staff** profile if configured, and
-  sends an outcome DM when possible.
+- Record **Approve** or **Reject** with a decision reason. When approved with
+  actions enabled, Cevexa automatically queues Discord role updates, onboards
+  the member into **Staff & ranks** if configured, and sends a DM notification.
