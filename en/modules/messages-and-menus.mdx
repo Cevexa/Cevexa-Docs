@@ -31,7 +31,7 @@ tracked through **Draft**, **Published**, and **Archived** states.
     embeds (up to 6,000 combined embed characters), and up to 5 button/select
     action rows.
   </Tab>
-  <Tab title="Components V2">
+  <Tab title="Containers (Components V2)">
     Modern Discord layouts built with Containers (accent color, spoiler),
     Sections (text with thumbnail or button accessory), Text Displays, Media
     Galleries (1–10 items), Separators, and ActionRows — capped at **40 total
@@ -40,8 +40,13 @@ tracked through **Draft**, **Published**, and **Archived** states.
 </Tabs>
 
 <Warning>
-  Discord does not allow switching a live published message between **Embeds**
-  and **Components V2** after sending. Choose the mode before publishing.
+  **Discord format rule (mutually exclusive):** Classic **Embeds** (with
+  optional top-level plain text) and **Containers (Components V2)** cannot be
+  combined in a single Discord message, and Discord does not allow switching
+  formats on an already-published message. When building a **Containers
+  (Components V2)** message, place all text and interactive controls inside
+  Container or Text Display blocks instead of top-level plain text or classic
+  embeds.
 </Warning>
 
 ## Safe variables & Discord preview

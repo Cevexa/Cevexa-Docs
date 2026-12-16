@@ -64,6 +64,25 @@ guild structure used across module settings:
   cannot be modified by the bot.
 </Warning>
 
+## Bot language & response style
+
+You can set your Discord guild's **Bot language** (`English (en)` or
+`Русский (ru)`) and **Bot response style** either from the **Bot language &
+response style** card on this **Integrations** page or directly in Discord using
+`/configure`:
+
+- **Containers (Components V2)** (*Default*) — modern Discord containers with
+  accent rails, typography blocks, and interactive components.
+- **Embeds** — classic Discord embed cards with colored borders, fields, and
+  standard button rows.
+- **Plain messages** — minimal plain-text replies without embeds or
+  Components V2 containers.
+
+This setting controls standard bot commands (`/mod ban`, `/ticket`, `/shift`,
+`/status`, `/apply`, `/ping`) and server error notices. Custom templates built in
+[Messages and interactive menus](/en/modules/messages-and-menus) always keep
+their own chosen format.
+
 ## Permissions & intent diagnostics
 
 The **Permissions & intent diagnostics** card evaluates live bot presence, the
