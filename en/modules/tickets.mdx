@@ -1,11 +1,11 @@
 ---
 title: "Tickets"
-description: "Set up ticket categories, publish Discord ticket panels, handle /ticket commands, and export HTML transcripts."
+description: "Set up ticket categories, publish Discord ticket panels, handle /ticket commands, and browse web transcripts."
 ---
 
 ## What is Tickets?
 
-**Tickets** (`Platform` → `Discord` → `Tickets`) gives your community private
+**Tickets** (under the **Discord** platform in the workspace sidebar) gives your community private
 Discord support channels organized across four workspace tabs: **Ticket
 queue**, **Categories**, **Panels**, and **Settings**.
 
@@ -22,8 +22,9 @@ close, reopen, or archive tickets. See [Messages and interactive menus](/en/modu
 
 Track live support performance with **Open tickets**, **Claimed**, **Avg first
 response**, and **Avg resolution**, filter by status (**Open**, **Claimed**,
-**Closed**, **Archived**, **Deleted**), and inspect sanitized HTML transcripts
-for closed tickets.
+**Closed**, **Archived**, **Deleted**), and open structured Discord-style **web
+transcripts** directly in the dashboard (accessible to ticket staff as well as
+the ticket author and added participants in their personal cabinet).
 
 ## Categories (`Categories`)
 
@@ -46,7 +47,10 @@ channel.
 ## Limits & transcripts (`Settings`)
 
 Set **Max open tickets per user**, **Max open tickets server-wide**, your
-**Transcript archive channel**, and **Generate HTML transcripts on close**.
+**Transcript notification channel**, and **Post web transcript card on close**.
+When a ticket closes or archives, Cevexa stores messages in the dashboard and
+posts a summary card with a direct link to the web transcript (without
+attaching `.html` files).
 
 ## Discord `/ticket` commands
 
@@ -60,7 +64,7 @@ Set **Max open tickets per user**, **Max open tickets server-wide**, your
     ticket and remove the Discord channel while preserving its transcript.
   </Accordion>
   <Accordion title="/ticket add-member, /ticket remove-member, /ticket transcript">
-    Grant or revoke channel access for another user, or generate an on-demand
-    HTML transcript.
+    Grant or revoke channel access for another user or role, or snapshot the
+    ticket history into its web transcript on demand.
   </Accordion>
 </AccordionGroup>
